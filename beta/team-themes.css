@@ -989,3 +989,7 @@ html[data-team-theme][data-tt-banner="0"] #app .r14page { --tt-corner:none; }
 #app .r67prefsGrid { grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); }
 #app .r67prefsGrid button { min-width:0; white-space:normal; overflow-wrap:anywhere; }
 #app .r67prefsGrid button em { flex-shrink:0; }
+
+/* R71：路线里和作者推荐不同的楼层要一眼看出来（队伍配色曾把它盖掉） */
+html[data-team-theme] #app .r36predroute .r12floors button.r36chg{background-color:#1f3c5c;border-color:#5aa0e0;color:#cfe6ff;box-shadow:inset 3px 0 0 #5aa0e0}
+html[data-team-theme] #app .r36predroute .r12floors button.r36chg span{color:#cfe6ff}

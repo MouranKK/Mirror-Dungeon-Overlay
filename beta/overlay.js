@@ -923,7 +923,7 @@ const PLAY_QUICK={
  noirCharge:{steps:['用基础攻击技能凑齐出战 5 充能＋5 震颤。开局扛不住可补第 6 人。','中段优先 2 号线；W 列车和时杀留到 9–10 层。','有山茶花枝再考虑无改变者；高压包按路线的截止层走。'],ego:['群攻：以爱与憎之名、三千大世界；带默尔索或浮士德时可选空洞。']},
  middleTeam:{steps:['5 人纯中指让首位双槽；也可切 6 人或 7 人烧血。','进店换技能。敌人混乱时反击打不出去，直接打攻击技能。','中段走 2 号线、深夜清扫复刻；后段去即刻处刑时间拿中指规矩。'],ego:['输出：拘束、盲目。续航：一生炖菜；上目灯虫时可带荆棘花园。']},
  despairRodion:{steps:['保持常态正位。拿到信念后立刻卖掉朱红蛾群，避免掉理智。','开局观测八音盒，1 层自动工厂合霜冻足迹。','全队含主位凑 10 沉沦可吃满乌云。落花、沉沦泛滥等难包打不过可改伪单通。'],ego:['辅助：冰结之爪。拼点：血欲；执行可配灰色大衣回血。']},
- poiseRuptureTeam:{steps:['5 人可打；6 人把惜春放第 6 位吃专属。蛇默和五默同罪人。','蛇罗、君主鸿璐、醉辛可作首位。送达的信给前三顺位，桶装烈酒会拖慢启动。','先用雾化吸入器等稳住呼吸再拿烟斗。不思观望建议编入 12 名呼破。'],ego:['连携：鸿璐、以实玛利、辛克莱的污血泣泪（有就三个都带）。出伤：和声、宁作吾。续航：一生炖菜、执行；镜反射触觉补一点加伤。没有 E.G.O 也能玩。']}
+ poiseRuptureTeam:{steps:['建议上场：蛇罗、君主宝、醉辛、惜春（都有专属饰品）；剩下的位置在蛇默、蛇虫、黛玉、五默里挑。蛇默和五默同罪人，不能一起上。','6 人：惜春放第 6 位吃专属。带五默＋黛玉＝全队只有蛇罗一只黑兽，君主宝每次连携都拉蛇罗，蛇罗一回合能放三个大招。','带蛇默＋蛇虫＝君主宝吃到更多黑兽加成，也没有黛玉抢红币，可以把君主宝放 1 号位吃双槽。5 人就四选一，道理一样；惜春吃不到专属也能玩。','黛玉会在惜春打完后马上追击，常抢掉君主宝的红币。','1 号位：蛇罗数值最高，君主宝机制最全，醉辛上限稍低，三个都行。','送达的信给蛇罗、君主宝、醉辛；呼吸合成的桶装烈酒会弃牌，花信启动会变慢。','呼吸开局先处理掉烟斗，拿到雾化吸入器这类开局给呼吸的饰品后再拿。星光点满。','去不思观望就上 12 名呼破：加伤拉满，还能触发水中月解负面。单挂空间不大；硬要挂，破裂挂兔浮、马箱、鸡夫，呼吸挂楔子奥、句点夫。'],ego:['连携：鸿璐、以实玛利、辛克莱的污血泣泪（有就三个都带）。出伤：和声、宁作吾。续航：一生炖菜、执行；镜反射触觉补一点加伤。没有 E.G.O 也能玩。']}
 };
 const BURN_SKILL_QUICK=[
  ['黎明浮','常规 105／006；吃山茶花枝 015／114。'],
@@ -1502,7 +1502,7 @@ const r36OldSetup2=r12Setup;r12Setup=()=>{const h=r36OldSetup2(),t=document.crea
  const card=[...t.querySelectorAll(':scope > .panelCard')].find(c=>c.querySelector('b')?.textContent.includes('开局观测'));
  if(card){const plan=r12Plan();let base=plan;
   // 对照：作者推荐方案＝推荐的三件观测＋本队选择都用默认
-  if(window.MD_ROUTE_CHECK){const keepCh=state.r36[state.team],keepBox=state.r26Box;state.r36[state.team]={};state.r26Box=[];try{base=window.MD_ROUTE_CHECK.plan(state.team,r12Defaults());if(SOLO()?.choices?.some(c=>c.key==='f1')&&r36Get('f1')==='econ')base=['经济卡包',...base.slice(1)]}finally{state.r26Box=keepBox;if(keepCh)state.r36[state.team]=keepCh;else delete state.r36[state.team]}}
+  if(window.MD_ROUTE_CHECK){const keepCh=state.r36[state.team],keepBox=state.r26Box,keepNS=state.r26NS?.[state.team];state.r36[state.team]={};state.r26Box=[];if(state.r26NS)delete state.r26NS[state.team];try{base=window.MD_ROUTE_CHECK.plan(state.team,r12Defaults());if(SOLO()?.choices?.some(c=>c.key==='f1')&&r36Get('f1')==='econ')base=['经济卡包',...base.slice(1)]}finally{state.r26Box=keepBox;if(state.r26NS&&keepNS)state.r26NS[state.team]=keepNS;if(keepCh)state.r36[state.team]=keepCh;else delete state.r36[state.team]}}
   // 第1层选了经济方案：格子里直接写“经济卡包”（具体哪个包要进牢看）
   const show=plan.slice();if(SOLO()?.choices?.some(c=>c.key==='f1')&&r36Get('f1')==='econ')show[0]='经济卡包';
   const n=show.filter((p,i)=>p!==base[i]).length;
@@ -1772,7 +1772,7 @@ function r38Done(){const f=state.floor;if(!f)return new Set();const plan=r12Plan
 function r38SkillEgo(){
  const guide=PLAY_QUICK[state.team], lineup=window.MD_TEAM_LINEUPS?.[state.team];
  if(!guide||!lineup)return '';
- const rows=state.team==='burnVideo'?BURN_SKILL_QUICK:lineup.skills||[];
+ const rows=state.team==='burnVideo'?BURN_SKILL_QUICK:(state.team==='poiseRuptureTeam'&&SOLO()?.skills)||lineup.skills||[]; /* R71：呼破用完整版（含吃送达的信 / 决意的换法） */
  const skills=rows.map(([name,raw])=>{
   const text=raw.replaceAll('**','').replace(/作者(?:个人)?(?:建议|推荐|偏好)[：:]?/g,'建议').replace(/（作者[^）]*）/g,'');
   return '<p><b>'+escapeHTML(name)+'</b> '+escapeHTML(text)+'</p>';
