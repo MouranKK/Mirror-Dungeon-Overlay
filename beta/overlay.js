@@ -2411,7 +2411,7 @@ function r60Order(){const t=SOLO();if(!t)return [];let o=t.mid?.order||[];for(co
  const manual=new Set(Object.values(M)),t=SOLO(),avoid=t?.avoid||[],excl50=window.MD_R50_EXCL?.()||[],team=state.team;
  const soft=R44B[team]?.soft||r44Soft();
  let base=null;const getBase=()=>{if(!base){const keep=state.packChoice;state.packChoice={};try{base=old(...a)}finally{state.packChoice=keep}}return base};
- const twin=n=>n.endsWith('复刻')?n.slice(0,-2):n+'复刻',has=n=>p.includes(n)||p.includes(twin(n));
+ const fam=n=>String(n||'').replace(/\s+/g,'').replace(/复刻$/,''),twin=n=>n.endsWith('复刻')?n.slice(0,-2).trim():n+'复刻',has=n=>p.some(x=>x&&fam(x)===fam(n)); /* R71d：普通 / 复刻同名包按去掉空格后比较（切磋琢春 / 切磋琢春 复刻） */
  // 开局观测已经拿到这个包的关键饰品（作者没说仍要去）→ 补位时不再排它
  const K=r23Keys(team),pred=state.r12Prediction||[],keepP=t?.keepPacks||[],gotKey=x=>{const k=K?.[x]?[...K[x]]:[];return k.length>0&&!keepP.includes(x)&&k.every(g=>pred.includes(g))};
  const must=[...new Set([...r57Must(),...(R60_OLD[team]||[]),'2号线'])],late=R60_LATE[team]||[],guard=new Set([...must,...late]);
@@ -2431,13 +2431,16 @@ function r60Order(){const t=SOLO();if(!t)return [];let o=t.mid?.order||[];for(co
  if(R60_BLOOD.some(n=>p.includes(n))&&!p.includes(R60_NS))banned.add(R60_NS);
  // 排到刷不出的楼层 → 清掉重排
  for(let f=1;f<=15;f++){const n=p[f-1];if(n&&!M[f]&&n!=='经济卡包'&&r60Can(n,f)===false)p[f-1]=''}
- const ok=(x,f)=>x&&!has(x)&&!manual.has(x)&&!manual.has(twin(x))&&!gotKey(x)&&!banned.has(x)&&!finished(x)&&!avoid.includes(x)&&!excl50.includes(x)&&r60Can(x,f)!==false&&!(R53_CAP[x]<f)&&(x!=='时间杀人时间复刻'||f>=10)&&(f<14||soft.includes(x));
+ // R71d：别的楼层已经手选了同一个包（含普通 / 复刻同名）→ 这层原来排的清掉重排，免得同一个包走两遍
+ for(let f=1;f<=15;f++){const n=p[f-1];if(n&&!M[f]&&Object.entries(M).some(([g,m])=>+g!==f&&fam(m)===fam(n)))p[f-1]=''}
+ const ok=(x,f)=>x&&!has(x)&&!manual.has(x)&&![...manual].some(m=>fam(m)===fam(x))&&!gotKey(x)&&!banned.has(x)&&!finished(x)&&!avoid.includes(x)&&!excl50.includes(x)&&r60Can(x,f)!==false&&!(R53_CAP[x]<f)&&(x!=='时间杀人时间复刻'||f>=10)&&(f<14||soft.includes(x));
  const place=x=>{if(R60_BLOOD.includes(x)){R60_BLOOD.forEach(n=>n!==x&&banned.add(n));banned.add(R60_NS)}if(x===R60_NS)R60_BLOOD.forEach(n=>banned.add(n))};
  // ③ 必去包被挤掉（含 2号线：省流图写“个人建议必去”，在自己那层跳过了，也补到后面还没走的楼层再看一次）
  const lost=must.filter(n=>!has(n)&&!banned.has(n)&&!manual.has(n)&&!finished(n));
  if(lost.length){const B=getBase(),bMid=new Set(B.slice(4,10));for(const n of lost){if(!B.includes(n)&&!(r54Pair(n)&&B.includes(r54Pair(n))))continue;
   let best=0,bestSc=99;
-  for(let g=10;g>=Math.max(5,state.floor||0);g--){if(M[g]||guard.has(p[g-1])||!ok(n,g))continue;const c=p[g-1];const sc=!c?0:!bMid.has(c)?1:c!=='时间杀人时间复刻'?2:3;if(sc<bestSc){bestSc=sc;best=g}}
+  const nsSoft=n!==R60_NS&&!(SOLO()?.support?.some(x=>x.key==='poiseRupture')&&r26NSMode()==='yes'); /* R71d：放不下时先让出不思观望（要凑够呼破才值得去）；选了“去不思观望”就不让 */
+  for(let g=10;g>=Math.max(5,state.floor||0);g--){const c=p[g-1];if(M[g]||(guard.has(c)&&!(nsSoft&&c===R60_NS))||!ok(n,g))continue;const sc=!c?0:c===R60_NS?4:!bMid.has(c)?1:c!=='时间杀人时间复刻'?2:3;if(sc<bestSc){bestSc=sc;best=g}}
   if(best){p[best-1]=n;place(n)}}}
  // ④ 11 层后必去：排不下时优先换掉软柿子，其次换掉身负重担者们
  for(const n of late){if(has(n)||manual.has(n)||finished(n)||avoid.includes(n))continue;let best=0,score=99;
