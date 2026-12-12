@@ -1,0 +1,47 @@
+(() => {
+  'use strict';
+
+  const entries = window.MD_IDENTITY_ATLAS || {};
+  const labels = {
+    Wrath:'暴怒', Lust:'色欲', Sloth:'怠惰', Gluttony:'暴食', Gloom:'忧郁', Pride:'傲慢', Envy:'嫉妒',
+    Slash:'斩击', Pierce:'突刺', Blunt:'打击', Guard:'防御', Evade:'闪避', Counter:'反击'
+  };
+  const byWiki = wiki => entries[String(wiki).replaceAll(' ','_')];
+
+  function render(wiki, identity, recommendation, escape) {
+    const data = byWiki(wiki);
+    if (!data) return '<p class="minor">该人格暂未收录。</p>';
+    const portrait = window.MD_IDENTITY_IMG?.[wiki];
+    const skills = data.skills.map(skill => {
+      const meta = [(skill.powers || []).join(' / '), skill.coins ? skill.coins + ' 枚硬币' : '',
+        labels[skill.affinity], labels[skill.damage]].filter(Boolean).map(escape).join(' · ');
+      const icon = skill.image
+        ? `<img class="atlas-skill-icon" src="${escape(skill.image)}" alt="">`
+        : '<span class="atlas-skill-icon atlas-missing-icon" aria-label="技能图标未收录">缺图</span>';
+      const coins = (skill.effects || []).map((effects, i) => effects.length
+        ? `<p><b>硬币 ${i+1}</b> · ${effects.map(escape).join('<br>')}</p>` : '').join('');
+      return `<details><summary>${icon}<span><b>${escape(skill.slot)} · ${escape(skill.name)}</b>${meta ? `<small>${meta}</small>` : ''}</span></summary>
+        ${skill.desc ? `<p>${escape(skill.desc)}</p>` : ''}${coins}</details>`;
+    }).join('');
+    const passives = (data.passives || []).map(p =>
+      `<details><summary>${escape(p.type)} · ${escape(p.name)}</summary><p>${escape(p.desc)}</p></details>`).join('');
+    const stats = data.hp && data.speed && Number.isFinite(data.defense)
+      ? `<p>生命 ${data.hp} · 速度 ${escape(data.speed)} · 防御等级 ${data.defense}（65 级、四破）</p>` : '';
+    const resist = data.resistance?.length === 3 && data.resistance.every(Boolean)
+      ? `<p>抗性 · ${['斩击','突刺','打击'].map((name, i) => name+' ×'+escape(data.resistance[i])).join(' / ')}</p>` : '';
+    const sourceNote = data.translation
+      ? escape(data.translation)
+      : '中文技能来自都市零协会汉化组，已调整关键词标记与排版。';
+    const chineseSource = data.translation ? '' :
+      ' · <a class="sourceLink" href="https://github.com/LocalizeLimbusCompany/LocalizeLimbusCompany/tree/main/LLC_zh-CN" target="_blank" rel="noopener">简中来源</a> · <a class="sourceLink" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>';
+    return `<div class="panelCard identity-atlas">
+      <header>${portrait ? `<img src="${escape(portrait)}" alt="">` : ''}<div><b>${escape(identity?.cn || data.cn || wiki)}</b>${stats}${resist}</div></header>
+      ${recommendation ? `<p><b>本队换技能</b> · ${escape(recommendation)}</p>` : ''}
+      <div class="atlas-skills">${skills}</div>${passives}
+      <p class="minor">${sourceNote}</p>
+      <p><a class="sourceLink" href="${escape(data.url)}" target="_blank" rel="noopener">Wiki 数值与图标来源</a>${chineseSource}</p>
+    </div>`;
+  }
+
+  window.MD_ATLAS_VIEW = { byWiki, render };
+})();

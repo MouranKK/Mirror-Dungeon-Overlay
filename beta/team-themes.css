@@ -1,0 +1,991 @@
+/* R68：护眼暗色配色（参考 Radix Dark / Catppuccin Mocha / Rosé Pine 柔色规范）+ 9张抽象头图 + 3类形状语言 + 14队专属SVG */
+:root {
+  --tt-bg: #11161f;
+  --tt-bar: rgba(20, 29, 43, 0.96);
+  --tt-panel: #1a2434;
+  --tt-panel2: #151e2c;
+  --tt-stroke: #374b63;
+  --tt-accent: #dfc18a;
+  --tt-accent-soft: rgba(223, 193, 138, 0.14);
+  --tt-accent-fg: #1b160b;
+  --tt-gold: #dfc18a;
+  --tt-seal-bg: #5a4320;
+  --tt-seal-border: #d9b87c;
+  --tt-seal-fg: #f3ecda;
+  --tt-danger: #d67872;
+  --tt-danger-bg: rgba(138, 46, 46, 0.28);
+  --tt-corner: none;
+  --tt-tex: none;
+  --tt-banner: none;
+}
+
+/* 1. 鸿园玉玺宣墨（呼破体系队 · 卷轴框） */
+html[data-team-theme="jade-seal"] {
+  --tt-bg: #111615;
+  --tt-bar: rgba(19, 27, 25, 0.97);
+  --tt-panel: #18211e;
+  --tt-panel2: #131b18;
+  --tt-stroke: #354f46;
+  --tt-accent: #7bc0a0;
+  --tt-accent-soft: rgba(123, 192, 160, 0.15);
+  --tt-accent-fg: #0b1b15;
+  --tt-gold: #d6bc82;
+  --tt-seal-bg: #6e2b29;
+  --tt-seal-border: #c9726c;
+  --tt-seal-fg: #f3ece2;
+  --tt-danger: #d6736c;
+  --tt-danger-bg: rgba(135, 48, 44, 0.28);
+  --tt-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26' fill='none'%3E%3Cpath d='M3 2h21v21M9 6h11v11M14 10h2v2' stroke='%23d6bc82' stroke-opacity='0.44' stroke-width='1.2'/%3E%3C/svg%3E");
+  --tt-tex: radial-gradient(circle at 96% 6%, rgba(176, 76, 70, 0.11), transparent 44%);
+  --tt-banner: url('./assets/theme-banners/jade-seal.jpg');
+}
+
+/* 2. 熔炉余烬琥珀（烧震体系队 · 工业切角） */
+html[data-team-theme="ember-forge"] {
+  --tt-bg: #161311;
+  --tt-bar: rgba(26, 21, 18, 0.97);
+  --tt-panel: #211b17;
+  --tt-panel2: #1a1512;
+  --tt-stroke: #543e2d;
+  --tt-accent: #d99f6c;
+  --tt-accent-soft: rgba(217, 159, 108, 0.15);
+  --tt-accent-fg: #201208;
+  --tt-gold: #dfc085;
+  --tt-seal-bg: #733220;
+  --tt-seal-border: #d99f6c;
+  --tt-seal-fg: #f2e8dc;
+  --tt-danger: #db7865;
+  --tt-danger-bg: rgba(132, 52, 34, 0.28);
+  --tt-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 2l9 9-9 9-9-9z' stroke='%23d99f6c' stroke-opacity='0.4' stroke-width='1.2'/%3E%3Cpath d='M12 6l5 5-5 5-5-5z' stroke='%23dfc085' stroke-opacity='0.32' stroke-width='1'/%3E%3C/svg%3E");
+  --tt-tex: radial-gradient(circle at 92% 10%, rgba(217, 159, 108, 0.10), transparent 45%);
+  --tt-banner: url('./assets/theme-banners/ember-forge.jpg');
+}
+
+/* 3. 晨曦冷钢契刃（楔子呼震 / 楔子奥 · 冰晶锐角） */
+html[data-team-theme="wedge-steel"] {
+  --tt-bg: #11161b;
+  --tt-bar: rgba(19, 26, 33, 0.97);
+  --tt-panel: #18212a;
+  --tt-panel2: #131b23;
+  --tt-stroke: #3a5466;
+  --tt-accent: #86c2cf;
+  --tt-accent-soft: rgba(134, 194, 207, 0.14);
+  --tt-accent-fg: #0b1920;
+  --tt-gold: #d9c592;
+  --tt-seal-bg: #274659;
+  --tt-seal-border: #86c2cf;
+  --tt-seal-fg: #e7eff4;
+  --tt-danger: #d67d78;
+  --tt-danger-bg: rgba(134, 52, 49, 0.28);
+  --tt-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M4 4l16 8-16 8 5-8z' stroke='%2386c2cf' stroke-opacity='0.38' stroke-width='1.2'/%3E%3C/svg%3E");
+  --tt-tex: linear-gradient(135deg, rgba(134, 194, 207, 0.07), transparent 48%);
+  --tt-banner: url('./assets/theme-banners/wedge-steel.jpg');
+}
+html[data-team-theme="wedge-steel"][data-team-palette="wedgeOutis"] {
+  --tt-bg: #191812;
+  --tt-panel: #28241a;
+  --tt-stroke: #60543f;
+  --tt-accent: #d8bf89;
+  --tt-gold: #d5c290;
+  --tt-seal-bg: #55442a;
+
+  --tt-bar: #211e16;
+  --tt-panel2: #201d15;
+}
+
+/* 4. 中指柔紫铁链（超级中指 · 工业切角） */
+html[data-team-theme="envy-chain"] {
+  --tt-bg: #15121a;
+  --tt-bar: rgba(24, 19, 31, 0.97);
+  --tt-panel: #1f1927;
+  --tt-panel2: #17121e;
+  --tt-stroke: #523e69;
+  --tt-accent: #b79ad8;
+  --tt-accent-soft: rgba(183, 154, 216, 0.15);
+  --tt-accent-fg: #1b0e29;
+  --tt-gold: #dec185;
+  --tt-seal-bg: #692a42;
+  --tt-seal-border: #c98899;
+  --tt-seal-fg: #f2e8ee;
+  --tt-danger: #db7c8a;
+  --tt-danger-bg: rgba(118, 38, 62, 0.30);
+  --tt-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26' fill='none'%3E%3Crect x='4' y='4' width='10' height='6' rx='3' stroke='%23b79ad8' stroke-opacity='0.42' stroke-width='1.2'/%3E%3Crect x='11' y='11' width='10' height='6' rx='3' stroke='%23dec185' stroke-opacity='0.35' stroke-width='1.2'/%3E%3C/svg%3E");
+  --tt-tex: radial-gradient(circle at 95% 8%, rgba(183, 154, 216, 0.11), transparent 45%);
+  --tt-banner: url('./assets/theme-banners/envy-chain.jpg');
+}
+
+/* 5. 深渊雾冰幽蓝（绝望罗单通 · 冰晶锐角） */
+html[data-team-theme="abyss-tears"] {
+  --tt-bg: #10151e;
+  --tt-bar: rgba(17, 24, 36, 0.97);
+  --tt-panel: #16202f;
+  --tt-panel2: #111926;
+  --tt-stroke: #37506f;
+  --tt-accent: #88b9dc;
+  --tt-accent-soft: rgba(136, 185, 220, 0.15);
+  --tt-accent-fg: #081524;
+  --tt-gold: #cddde9;
+  --tt-seal-bg: #254466;
+  --tt-seal-border: #88b9dc;
+  --tt-seal-fg: #e8eff7;
+  --tt-danger: #d97c7c;
+  --tt-danger-bg: rgba(136, 44, 52, 0.30);
+  --tt-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 2L19 13 12 22 5 13z' stroke='%2388b9dc' stroke-opacity='0.38' stroke-width='1.2'/%3E%3Cpath d='M12 6v12' stroke='%23cddde9' stroke-opacity='0.3' stroke-width='1'/%3E%3C/svg%3E");
+  --tt-tex: radial-gradient(circle at 94% 10%, rgba(136, 185, 220, 0.11), transparent 46%);
+  --tt-banner: url('./assets/theme-banners/abyss-tears.jpg');
+}
+
+/* 6. 护眼雾绯蛛丝（小指良伪单通 · 卷轴框） */
+html[data-team-theme="crimson-silk"] {
+  --tt-bg: #161113;
+  --tt-bar: rgba(25, 19, 21, 0.97);
+  --tt-panel: #21181b;
+  --tt-panel2: #191215;
+  --tt-stroke: #59373f;
+  --tt-accent: #d88a90;
+  --tt-accent-soft: rgba(216, 138, 144, 0.15);
+  --tt-accent-fg: #20090d;
+  --tt-gold: #d8be85;
+  --tt-seal-bg: #6b2730;
+  --tt-seal-border: #d88a90;
+  --tt-seal-fg: #f0e7e9;
+  --tt-danger: #de8288;
+  --tt-danger-bg: rgba(130, 40, 48, 0.30);
+  --tt-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26' fill='none'%3E%3Cpath d='M24 2L6 20M24 2L14 24M24 2L2 10M10 16q6 1 9 8' stroke='%23d88a90' stroke-opacity='0.36' stroke-width='1.1'/%3E%3C/svg%3E");
+  --tt-tex: radial-gradient(circle at 94% 8%, rgba(216, 138, 144, 0.10), transparent 44%);
+  --tt-banner: url('./assets/theme-banners/crimson-silk.jpg');
+}
+
+/* 7. 陶土玫瑰 / 柔酒红高定（红神辛单通 / 红神血充环指 · 卷轴框） */
+html[data-team-theme="rouge-atelier"] {
+  --tt-bg: #171213;
+  --tt-bar: rgba(27, 20, 22, 0.97);
+  --tt-panel: #22191b;
+  --tt-panel2: #1b1416;
+  --tt-stroke: #5c3c40;
+  --tt-accent: #d6887a;
+  --tt-accent-soft: rgba(214, 136, 122, 0.15);
+  --tt-accent-fg: #240b12;
+  --tt-gold: #d8be89;
+  --tt-seal-bg: #6e2c30;
+  --tt-seal-border: #d6887a;
+  --tt-seal-fg: #f2e9e8;
+  --tt-danger: #dc807a;
+  --tt-danger-bg: rgba(132, 44, 46, 0.28);
+  --tt-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Crect x='3' y='3' width='18' height='18' stroke='%23d8be89' stroke-opacity='0.36' stroke-dasharray='3 2' stroke-width='1.2'/%3E%3C/svg%3E");
+  --tt-tex: radial-gradient(circle at 94% 8%, rgba(214, 136, 122, 0.10), transparent 44%);
+  --tt-banner: url('./assets/theme-banners/crimson-silk.jpg');
+}
+html[data-team-theme="rouge-atelier"][data-team-palette="crimsonRing"] {
+  --tt-bg: #1b1419;
+  --tt-panel: #2b1e26;
+  --tt-stroke: #644052;
+  --tt-accent: #e7a0b8;
+  --tt-accent-soft: rgba(207, 133, 152, 0.15);
+  --tt-seal-bg: #662c46;
+  --tt-seal-border: #cf8598;
+
+  --tt-bar: #21181e;
+  --tt-panel2: #231820;
+}
+
+/* 8. 黑派工坊雾银（充震黑派 / 经理宝 / 黑派箱 · 工业切角） */
+html[data-team-theme="noir-workshop"] {
+  --tt-bg: #121518;
+  --tt-bar: rgba(20, 24, 28, 0.97);
+  --tt-panel: #191f24;
+  --tt-panel2: #14191e;
+  --tt-stroke: #3e505e;
+  --tt-accent: #8cb8c4;
+  --tt-accent-soft: rgba(140, 184, 196, 0.14);
+  --tt-accent-fg: #0b1b20;
+  --tt-gold: #d6be82;
+  --tt-seal-bg: #273f4a;
+  --tt-seal-border: #8cb8c4;
+  --tt-seal-fg: #e9eef2;
+  --tt-danger: #d68076;
+  --tt-danger-bg: rgba(124, 48, 42, 0.28);
+  --tt-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3 15l6-6 4 4 8-8' stroke='%23d6be82' stroke-opacity='0.4' stroke-width='1.3'/%3E%3C/svg%3E");
+  --tt-tex: linear-gradient(135deg, rgba(140, 184, 196, 0.07), transparent 48%);
+  --tt-banner: url('./assets/theme-banners/noir-workshop.jpg');
+}
+html[data-team-theme="noir-workshop"][data-team-palette="noirHonglu"] {
+  --tt-bg: #161812;
+  --tt-panel: #25291d;
+  --tt-stroke: #535d43;
+  --tt-accent: #c0cc9a;
+  --tt-gold: #d8be7e;
+  --tt-seal-bg: #3e4b2e;
+
+  --tt-bar: #1d2017;
+  --tt-panel2: #1d2117;
+}
+html[data-team-theme="noir-workshop"][data-team-palette="noirYisang"] {
+  --tt-bg: #151515;
+  --tt-panel: #242322;
+  --tt-stroke: #56514b;
+  --tt-accent: #d2c5b3;
+  --tt-gold: #cfba84;
+  --tt-seal-bg: #44403b;
+
+  --tt-bar: #1b1b1b;
+  --tt-panel2: #1d1c1b;
+}
+
+/* 9. 花札深靛和纸（花札玛单通 · 卷轴框） */
+html[data-team-theme="hanafuda-indigo"] {
+  --tt-bg: #1a1712;
+  --tt-bar: #221d16;
+  --tt-panel: #2b241a;
+  --tt-panel2: #231d16;
+  --tt-stroke: #62513c;
+  --tt-accent: #e3b995;
+  --tt-accent-soft: rgba(212, 130, 136, 0.15);
+  --tt-accent-fg: #220a0d;
+  --tt-gold: #dbc58c;
+  --tt-seal-bg: #593f2c;
+  --tt-seal-border: #dbc58c;
+  --tt-seal-fg: #f2ece2;
+  --tt-danger: #dc8286;
+  --tt-danger-bg: rgba(132, 44, 52, 0.28);
+  --tt-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='8' stroke='%23dbc58c' stroke-opacity='0.36' stroke-width='1.2'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23d48288' fill-opacity='0.36'/%3E%3C/svg%3E");
+  --tt-tex: radial-gradient(circle at 94% 8%, rgba(212, 130, 136, 0.10), transparent 44%);
+  --tt-banner: url('./assets/theme-banners/hanafuda-indigo.jpg');
+
+}
+
+/* 10. 狂猎岚夜灰紫（狼夫单通 · 冰晶锐角） */
+html[data-team-theme="storm-heath"] {
+  --tt-bg: #12131d;
+  --tt-bar: rgba(21, 22, 34, 0.97);
+  --tt-panel: #1a1b2a;
+  --tt-panel2: #141522;
+  --tt-stroke: #46496e;
+  --tt-accent: #a69dd8;
+  --tt-accent-soft: rgba(166, 157, 216, 0.15);
+  --tt-accent-fg: #141029;
+  --tt-gold: #c5cee0;
+  --tt-seal-bg: #373363;
+  --tt-seal-border: #a69dd8;
+  --tt-seal-fg: #ececf5;
+  --tt-danger: #da808a;
+  --tt-danger-bg: rgba(128, 44, 56, 0.28);
+  --tt-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M14 2L7 13h5l-2 9 8-12h-5z' stroke='%23a69dd8' stroke-opacity='0.4' stroke-width='1.2'/%3E%3C/svg%3E");
+  --tt-tex: radial-gradient(circle at 95% 8%, rgba(166, 157, 216, 0.11), transparent 46%);
+  --tt-banner: url('./assets/theme-banners/storm-heath.jpg');
+}
+
+/* ========== 全局表面联动（不影响 --md-fs 字号缩放、mdCompact 与 r60set 规则） ========== */
+html[data-team-theme] body {
+  background: var(--tt-bg);
+}
+html[data-team-theme] .toolbar,
+html[data-team-theme]:not(.mdStrip) #r23floors,
+html[data-team-theme] .r14nav,
+html[data-team-theme].mdCompact:not(.mdStrip) body .r14nav {
+  background: var(--tt-bar) !important;
+  border-color: var(--tt-stroke) !important;
+}
+/* 档位 2 原创抽象头图：仅作为顶栏右半侧氛围层，绝不撑高工具栏 */
+html[data-team-theme][data-tt-banner="1"]:not(.mdStrip) .toolbar {
+  background-image: linear-gradient(90deg, var(--tt-bar) 0%, rgba(12, 16, 24, 0.72) 58%, rgba(12, 16, 24, 0.32) 100%), var(--tt-banner) !important;
+  background-size: cover !important;
+  background-position: right center !important;
+  background-repeat: no-repeat !important;
+}
+
+html[data-team-theme] .sheet,
+html[data-team-theme] .extras,
+html[data-team-theme] .reference,
+html[data-team-theme].r60set #reference {
+  background: var(--tt-bg) !important;
+  border-color: var(--tt-stroke) !important;
+}
+html[data-team-theme] .panelCard,
+html[data-team-theme] .r29sec,
+html[data-team-theme] .r37lateBox,
+html[data-team-theme] .r32ev,
+html[data-team-theme] details.r36fold,
+html[data-team-theme] .r26ns {
+  background-color: var(--tt-panel);
+  border-color: var(--tt-stroke);
+}
+html[data-team-theme] #r23floors select,
+html[data-team-theme] .r14nav .chosen,
+html[data-team-theme] .r29chips button.on,
+html[data-team-theme] .r26nsrow button.on {
+  background: var(--tt-seal-bg) !important;
+  border-color: var(--tt-accent) !important;
+  color: var(--tt-seal-fg) !important;
+}
+html[data-team-theme] .r14nav button,
+html[data-team-theme] #r23floors button {
+  background: var(--tt-panel2);
+  border-color: var(--tt-stroke);
+}
+html[data-team-theme] .r24team {
+  background: var(--tt-panel2);
+  border-color: var(--tt-stroke);
+}
+html[data-team-theme] .r24team.on {
+  background: linear-gradient(135deg, var(--tt-seal-bg) 0%, var(--tt-panel) 100%) !important;
+  border: 2px solid var(--tt-accent) !important;
+  border-left: 4px solid var(--tt-gold) !important;
+  color: var(--tt-seal-fg) !important;
+  box-shadow: 0 0 0 1px var(--tt-accent-soft), 0 2px 10px rgba(0, 0, 0, .35) !important;
+}
+html[data-team-theme] .r24team.on .r24txt small,
+html[data-team-theme] .r24team.on::after {
+  color: var(--tt-gold) !important;
+}
+
+/* 卡包主卡（档位 2 时顶部叠一层 44px 高的柔和头图，下半部分渐变成稳重纯色保文字高对比） */
+html[data-team-theme] .r58main {
+  background: var(--tt-tex), linear-gradient(135deg, var(--tt-panel) 0%, var(--tt-panel2) 100%) !important;
+  border: 1.5px solid var(--tt-accent) !important;
+  border-left: 4px solid var(--tt-gold) !important;
+  position: relative;
+}
+html[data-team-theme][data-tt-banner="1"] .r58main {
+  background:
+    linear-gradient(180deg, rgba(12, 16, 22, 0.08) 0%, var(--tt-panel) 54px),
+    linear-gradient(90deg, rgba(12, 16, 22, 0.90) 0%, rgba(12, 16, 22, 0.56) 56%, rgba(12, 16, 22, 0.14) 100%),
+    var(--tt-banner) top right / cover no-repeat !important;
+}
+html[data-team-theme] .r58main::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  background-image: var(--tt-corner);
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0.72;
+}
+html[data-team-theme] .r58cand {
+  background: var(--tt-panel2) !important;
+  border-color: var(--tt-stroke) !important;
+}
+html[data-team-theme] .r58cover,
+html[data-team-theme] .r58cimg {
+  background: var(--tt-bg);
+  border-color: var(--tt-stroke);
+}
+
+/* ========== R67：3 类形状语言（卷轴 / 冰晶锐角 / 工业切角） ========== */
+html[data-team-theme][data-team-shape="scroll"] .r66hud,
+html[data-team-theme][data-team-shape="scroll"] .r58main {
+  border-radius: 7px !important;
+  box-shadow: inset 0 0 0 1px rgba(231, 194, 117, 0.2), 0 2px 10px rgba(0, 0, 0, .28) !important;
+}
+html[data-team-theme][data-team-shape="shard"] .r66hud,
+html[data-team-theme][data-team-shape="shard"] .r58main {
+  border-radius: 3px !important;
+  border-top: 2px solid var(--tt-accent) !important;
+  box-shadow: inset -6px 6px 0 -4px var(--tt-accent-soft), 0 2px 10px rgba(0, 0, 0, .3) !important;
+}
+html[data-team-theme][data-team-shape="chamfer"] .r66hud,
+html[data-team-theme][data-team-shape="chamfer"] .r58main {
+  border-radius: 1px !important;
+  border-left-width: 4px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 2px 10px rgba(0, 0, 0, .32) !important;
+}
+html[data-team-theme][data-team-shape="chamfer"] .r22advrow.adv-avoid {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 110, 130, 0.08),
+    rgba(255, 110, 130, 0.08) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* ========== R67：5px 超细 15 层进度条（贴在换层条下方，不占纵向空间） ========== */
+#r67prog {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px 5px 3px;
+  background: var(--tt-bar, #14233a);
+  border-bottom: 1px solid var(--tt-stroke, #35506b);
+  flex: none;
+  box-sizing: border-box;
+}
+#r67prog i {
+  display: block;
+  height: 4px;
+  border-radius: 1.5px;
+  background: rgba(255, 255, 255, 0.13);
+}
+#r67prog i.done {
+  background: var(--tt-accent, #5cd4a2);
+  opacity: 0.78;
+}
+#r67prog i.curr {
+  background: var(--tt-gold, #ffd875);
+  box-shadow: 0 0 6px var(--tt-gold, #ffd875);
+}
+html.mdStrip #r67prog,
+html:not([data-team-theme]) #r67prog,
+#r67prog[hidden] {
+  display: none !important;
+}
+html.mdCompact:not(.mdStrip) #r67prog {
+  width: 44%;
+  padding: 1px 4px 2px;
+}
+
+/* ========== R67：饰品 IV金 / III紫 / II铜 / I灰 品级描边 ========== */
+html[data-team-theme][data-tt-foil="1"] .r22tile[data-gift-tier="V"],
+html[data-team-theme][data-tt-foil="1"] .r22tile[data-gift-tier="IV"],
+html[data-team-theme][data-tt-foil="1"] .r22ing[data-gift-tier="V"],
+html[data-team-theme][data-tt-foil="1"] .r22ing[data-gift-tier="IV"],
+html[data-team-theme][data-tt-foil="1"] .r29fu[data-gift-tier="V"],
+html[data-team-theme][data-tt-foil="1"] .r29fu[data-gift-tier="IV"] {
+  border: 1.5px solid #e7c275 !important;
+  box-shadow: inset 0 0 8px rgba(231, 194, 117, 0.14), 0 0 6px rgba(231, 194, 117, 0.18) !important;
+}
+html[data-team-theme][data-tt-foil="1"] .r22tile[data-gift-tier="III"],
+html[data-team-theme][data-tt-foil="1"] .r22ing[data-gift-tier="III"],
+html[data-team-theme][data-tt-foil="1"] .r29fu[data-gift-tier="III"] {
+  border: 1.5px solid #b58cff !important;
+  box-shadow: inset 0 0 6px rgba(181, 140, 255, 0.12) !important;
+}
+html[data-team-theme][data-tt-foil="1"] .r22tile[data-gift-tier="II"],
+html[data-team-theme][data-tt-foil="1"] .r22ing[data-gift-tier="II"],
+html[data-team-theme][data-tt-foil="1"] .r29fu[data-gift-tier="II"] {
+  border-color: #6ec7d8 !important;
+}
+/* 已经勾“已获得”时，绿色高亮必须清晰可见 */
+html[data-team-theme] .r22tile:has([aria-pressed="true"]) {
+  background: rgba(34, 197, 94, 0.14) !important;
+  border-color: #4ade80 !important;
+}
+.r29fu[data-gift-tier] {
+  border-radius: 6px;
+  padding: 5px 7px !important;
+  margin-bottom: 4px;
+  background: var(--tt-panel2);
+}
+
+/* 顶栏队伍印章（紧贴选队框，不撑高顶栏） */
+.r66seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  height: 19px;
+  line-height: 17px;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 3px;
+  background: var(--tt-seal-bg);
+  border: 1px solid var(--tt-seal-border);
+  color: var(--tt-seal-fg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+  flex: none;
+  letter-spacing: 0.03em;
+}
+html.mdStrip .r66seal,
+html.mdStrip .r66hud,
+html:not([data-team-theme]) .r66seal,
+html:not([data-team-theme]) .r66hud {
+  display: none !important;
+}
+
+/* 专属战术 HUD 微件（0F 叠档位 2 头图） */
+.r66hud {
+  position: relative;
+  margin: 5px 0 6px;
+  padding: 7px 9px;
+  border: 1px solid var(--tt-stroke);
+  border-left: 3px solid var(--tt-accent);
+  border-radius: 6px;
+  background: var(--tt-tex), linear-gradient(135deg, var(--tt-panel) 0%, var(--tt-panel2) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+html[data-team-theme][data-tt-banner="1"] .r66hud.r67hero {
+  background:
+    linear-gradient(90deg, var(--tt-panel) 0%, rgba(12, 16, 22, 0.72) 56%, rgba(12, 16, 22, 0.24) 100%),
+    var(--tt-banner) right center / cover no-repeat !important;
+}
+.r66hud::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  background-image: var(--tt-corner);
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0.65;
+}
+.r67svgwrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.r67svgbox {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* R70：方案 1【处理 C · 精修多层矢量家徽】与全队专属具象物件进度条 */
+.r70crest {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 7px;
+  border: 1.5px solid var(--tt-gold);
+  background: var(--tt-bg);
+  box-shadow:
+    inset 0 0 0 2px rgba(10, 10, 14, 0.9),
+    inset 0 0 10px rgba(0, 0, 0, 0.72),
+    0 2px 6px rgba(0, 0, 0, 0.42);
+  flex: none;
+}
+.r70crest.solo {
+  border-color: var(--tt-accent);
+  box-shadow:
+    inset 0 0 0 2px rgba(10, 10, 14, 0.9),
+    0 0 8px var(--tt-accent-soft),
+    0 2px 6px rgba(0, 0, 0, 0.42);
+}
+.r70crest svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.r70stamp {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  background: var(--tt-seal-bg);
+  color: var(--tt-seal-fg);
+  border: 1px solid var(--tt-seal-border);
+  z-index: 3;
+  pointer-events: none;
+}
+.r70meter {
+  display: flex;
+  align-items: center;
+  margin: 2px 0 1px;
+  min-height: 18px;
+  width: 100%;
+  overflow: hidden;
+}
+.r70meter svg {
+  display: block;
+  width: 100%;
+  max-width: 224px;
+  height: auto;
+}
+.r67svginfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.r66row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-size: var(--md-sub-fs, 12px);
+  line-height: 1.35;
+}
+.r66title {
+  font-weight: 700;
+  color: var(--tt-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.r66dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #677485;
+  flex: none;
+}
+.r66dot.on {
+  background: var(--tt-accent);
+  box-shadow: 0 0 7px var(--tt-accent);
+}
+.r66dot.warn {
+  background: var(--tt-gold);
+  box-shadow: 0 0 7px var(--tt-gold);
+}
+.r66dot.danger {
+  background: var(--tt-danger);
+  box-shadow: 0 0 7px var(--tt-danger);
+}
+.r66badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: var(--md-sub-fs, 11.5px);
+  font-weight: 700;
+  background: var(--tt-accent-soft);
+  border: 1px solid var(--tt-accent);
+  color: var(--tt-accent);
+  margin-right: 18px;
+}
+.r66badge.off {
+  background: rgba(255, 255, 255, .06);
+  border-color: var(--tt-stroke);
+  color: #9bb0c4;
+}
+.r66badge.seal {
+  background: var(--tt-seal-bg);
+  border-color: var(--tt-seal-border);
+  color: var(--tt-seal-fg);
+}
+.r66meter {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2px;
+}
+.r66meter.n10 {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+.r66meter.n7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.r66meter i {
+  display: block;
+  height: 5px;
+  border-radius: 1.5px;
+  background: rgba(255, 255, 255, .12);
+}
+.r66meter i.on {
+  background: var(--tt-accent);
+}
+.r66meter i.peak {
+  background: var(--tt-gold);
+}
+.r66meter i.burn {
+  background: var(--tt-danger);
+}
+.r66sub {
+  font-size: var(--md-sub-fs, 11.5px);
+  color: #cdd6dc;
+  line-height: 1.38;
+}
+.r66alert {
+  padding: 4px 7px;
+  border-radius: 4px;
+  border-left: 3px solid var(--tt-gold);
+  background: rgba(214, 188, 130, 0.12);
+  color: #f0e4c8;
+  font-size: var(--md-sub-fs, 11.5px);
+  line-height: 1.38;
+}
+.r66alert.danger {
+  border-left-color: var(--tt-danger);
+  background: var(--tt-danger-bg);
+  color: #f2d4d2;
+}
+.r66shop {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.r66icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+.r66icons img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: var(--tt-bg);
+  border: 1px solid var(--tt-stroke);
+  padding: 1px;
+}
+
+/* 立绘站位、单通主C高光与送掉位修饰 */
+.r20id {
+  position: relative;
+}
+.r20id.r66-lead {
+  border-color: var(--tt-gold) !important;
+  box-shadow: 0 0 0 1px rgba(231, 194, 117, .28);
+}
+.r20id.r66-solo {
+  border: 1.5px solid var(--tt-accent) !important;
+  box-shadow: 0 0 10px var(--tt-accent-soft);
+}
+.r20id.r66-slot6 {
+  border-color: var(--tt-accent) !important;
+  box-shadow: 0 0 0 1px var(--tt-accent-soft);
+}
+.r20id.r66-sac {
+  border-color: var(--tt-danger) !important;
+  background: linear-gradient(180deg, rgba(168, 36, 46, .22) 0%, var(--tt-panel2) 70%) !important;
+}
+.r66tag {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  padding: 0 4px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.35;
+  background: var(--tt-gold);
+  color: #161108;
+  z-index: 2;
+}
+.r66tag.solo {
+  background: var(--tt-seal-bg);
+  color: var(--tt-seal-fg);
+  border: 1px solid var(--tt-accent);
+}
+.r66tag.slot6 {
+  background: var(--tt-accent);
+  color: var(--tt-accent-fg);
+}
+.r66tag.sac {
+  background: var(--tt-seal-bg);
+  color: var(--tt-seal-fg);
+  border: 1px solid var(--tt-seal-border);
+}
+
+.r20id.r21extra {
+  max-height: 92px;
+}
+.r67exnote {
+  margin: 4px 0 2px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--tt-stroke, #395069);
+  background: var(--tt-panel2, #16273a);
+  color: #d6e2ec;
+  font-size: var(--md-sub-fs, 12px);
+  line-height: 1.42;
+}
+.r67exnote b {
+  color: var(--tt-gold, #ffd875);
+}
+details.r67exnote summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+details.r67exnote summary::-webkit-details-marker {
+  display: none;
+}
+details.r67exnote summary::after {
+  content: "展开 ▾";
+  flex: none;
+  font-size: 11px;
+  color: var(--tt-accent, #f4cf8b);
+  font-weight: 700;
+}
+details.r67exnote[open] summary::after {
+  content: "收起 ▴";
+}
+details.r67exnote p {
+  margin: 4px 0 0;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+/* ========== R67：11–15F 制约绿 / 黄 / 红分级＋进度条＋误选红线警报 ========== */
+html[data-team-theme] .r22advrow {
+  background: var(--tt-panel2);
+  border-color: var(--tt-stroke);
+  border-left-width: 3px;
+}
+html[data-team-theme] .r22advrow.adv-ok {
+  border-left-color: #4ade80;
+  background: rgba(34, 197, 94, 0.08);
+}
+html[data-team-theme] .r22advrow.adv-maybe {
+  border-left-color: #facc15;
+  background: rgba(234, 179, 8, 0.07);
+}
+html[data-team-theme] .r22advrow.adv-avoid {
+  border-left-color: #f87171;
+  background: rgba(239, 68, 68, 0.09);
+}
+.r67advbar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+  overflow: hidden;
+  margin: 2px 0 3px;
+}
+.r67advbar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4ade80, var(--tt-gold, #ffd875));
+  transition: width 0.25s ease;
+}
+.r67advbar.danger > i {
+  background: #ef4444;
+}
+.r67advwarn {
+  padding: 5px 8px;
+  border-radius: 5px;
+  border: 1px solid #ef4444;
+  border-left: 4px solid #ef4444;
+  background: rgba(239, 68, 68, 0.18);
+  color: #ffd4d4;
+  font-size: var(--md-sub-fs, 12px);
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+/* ========== R67：设置页外观开关面板 ========== */
+.r67prefs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.r67prefsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.r67prefsGrid button {
+  padding: 5px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--tt-stroke, #40556b);
+  background: var(--tt-panel2, #16273a);
+  color: #c8d6e5;
+  font-size: var(--md-sub-fs, 12px);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.r67prefsGrid button.on {
+  border-color: var(--tt-accent, #5cd4a2);
+  background: var(--tt-accent-soft, rgba(92, 212, 162, 0.16));
+  color: #f3f7fc;
+}
+.r67prefsGrid button em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--tt-gold, #ffd875);
+}
+.r67prefsGrid button:not(.on) em {
+  color: #8fa3b8;
+}
+
+/* ========== R67：微动效（受开关与系统偏好控制） ========== */
+@keyframes r67Pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 100, 88, 0.42); }
+  50% { box-shadow: 0 0 0 4px rgba(239, 100, 88, 0.08); }
+}
+@keyframes r67Fade {
+  from { opacity: 0.72; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-team-theme][data-tt-motion="1"] .r66alert.danger,
+  html[data-team-theme][data-tt-motion="1"] .r67advwarn {
+    animation: r67Pulse 2.2s infinite;
+  }
+  html[data-team-theme][data-tt-motion="1"] .r66hud {
+    animation: r67Fade 0.18s ease-out;
+  }
+}
+
+/* Theme the reading surfaces and legacy controls with the same palette as the toolbar. */
+html[data-team-theme] {
+  --panel: var(--tt-panel);
+  --panel2: var(--tt-panel2);
+  --stroke: var(--tt-stroke);
+  --muted: #d1c9bd;
+  --blue: var(--tt-accent);
+  --tt-readable-border: color-mix(in srgb, var(--tt-accent) 58%, var(--tt-panel));
+  --tt-control: color-mix(in srgb, var(--tt-accent) 10%, var(--tt-panel));
+  --tt-control-hover: color-mix(in srgb, var(--tt-accent) 20%, var(--tt-panel));
+}
+html[data-team-theme] #app :is(.r14page,.r14rail) {
+  background-color: var(--tt-bg);
+  scrollbar-color: var(--tt-readable-border) var(--tt-bg);
+}
+html[data-team-theme] #app :is(.r22tile,.r22ing,.r16route,.r13rankcol,.r26sup,.r55row,.r20lineup,.r36fold,.r58cover,.r58cimg,.atlas-skills details) {
+  background-color: var(--tt-panel);
+  border-color: var(--tt-stroke);
+}
+html[data-team-theme] #app :is(.r13tile,.r55id,.r26id,.r16info,.atlas-inline-link):not(.on,[aria-pressed="true"]) {
+  background-color: var(--tt-panel2);
+  border-color: var(--tt-stroke);
+}
+html[data-team-theme] #app :is(.toolbar,.r14page,.reference,.extras) :is(button,select,input):not(.chosen,.on,.active,.r24team,.packChoice,.r13tile,.r55id,.r26id,.r27plus,.textLink,[aria-pressed="true"]) {
+  background-color: var(--tt-control);
+  border-color: var(--tt-readable-border);
+  color: var(--fg);
+}
+html[data-team-theme] #app :is(.toolbar,.r14page,.reference,.extras) :is(button,select):enabled:hover:not(.chosen,.on,.active,.r24team,.packChoice,.r13tile,.r55id,.r26id,.r27plus,.textLink,[aria-pressed="true"]) {
+  background-color: var(--tt-control-hover);
+}
+html[data-team-theme] #app :is(.r21meta,.r14note) { color: var(--muted); }
+html[data-team-theme] #app :is(.r21src,.sourceLink,.textLink) { color: var(--tt-accent); }
+html[data-team-theme] #app .r22tile:has([aria-pressed="true"]) {
+  background-color: color-mix(in srgb, #8fc6a5 14%, var(--tt-panel));
+  border-color: #8fc6a5;
+}
+html[data-team-theme] #app .r22tile [aria-pressed="true"] { color:var(--fg); opacity:1; }
+
+/* Per-team palette control occupies the existing seal footprint. */
+#app .r66seal { position:relative; }
+#app .r66seal:focus-within { outline:2px solid var(--tt-accent); outline-offset:1px; }
+#app .r66seal #r66palette { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+#r66palette option { background:var(--tt-panel); color:var(--fg); }
+html[data-team-theme="default-blue"] {
+  --tt-bg:#101b2b;
+  --tt-bar:#142336;
+  --tt-panel:#1a2a3e;
+  --tt-panel2:#152338;
+  --tt-stroke:#395069;
+  --tt-accent:#a8c9eb;
+  --tt-seal-bg:#233e5b;
+  --tt-seal-fg:#eef4fb;
+  --tt-seal-border:#809fbf;
+}
+html[data-team-theme]:not(.mdStrip) body {
+  background-image:radial-gradient(ellipse at 50% 0%, color-mix(in srgb,var(--tt-accent) 12%,var(--tt-bg)),transparent 68%);
+}
+html[data-team-theme]:not(.mdStrip) #app .r14page {
+  background-image:var(--tt-corner), radial-gradient(ellipse at 98% 0%, color-mix(in srgb,var(--tt-accent) 11%,var(--tt-bg)),transparent 48%), linear-gradient(160deg,var(--tt-bg) 65%,color-mix(in srgb,var(--tt-accent) 6%,var(--tt-bg)));
+  background-repeat:no-repeat;
+  background-position:calc(100% - 9px) 8px, right top, center;
+}
+html[data-team-theme][data-tt-banner="0"] #app .r14page { --tt-corner:none; }
+
+#app .r67prefsGrid { grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); }
+#app .r67prefsGrid button { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+#app .r67prefsGrid button em { flex-shrink:0; }
