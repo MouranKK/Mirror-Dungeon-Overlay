@@ -45,6 +45,13 @@
     <button type="button" id="openBoss">☠ BOSS 攻略</button>
     <button type="button" id="openFull">完整攻略 ↗</button>
     <label class="settingsRow">窗口内背景浓度 <input id="opacity" type="range" min="65" max="100" value="94"></label>
+    <div class="panelCard" id="steamCard" hidden>
+      <b>Steam 伴随启动</b>
+      <div class="caption">导入后从 Steam 启动边狱巴士会自动打开本悬浮窗；启动过程无黑色命令行窗口，游戏退出后程序自动退出。不修改任何游戏文件。</div>
+      <div class="settingsRow"><button type="button" id="steamInstall">一键导入启动选项</button><button type="button" id="steamUninstall">移除启动选项</button></div>
+      <label class="settingsRow"><input type="checkbox" id="steamExit" checked> 游戏退出后自动退出程序</label>
+      <div class="caption" id="steamState"></div>
+    </div>
     <div class="caption">真实置顶、透明度和鼠标穿透：使用上方原生控制条。网页背景浓度与窗口透明度分开。</div>
   </section>
   <section id="reference" class="reference" hidden>

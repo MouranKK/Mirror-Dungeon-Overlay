@@ -239,4 +239,22 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(currentRef)backRef
 update();
 VIS.ready.then(()=>{update();if(currentRef)renderReference()});
 // No service worker in the reviewed, offline-first native source package.
+// ===== Steam 伴随启动（⋯ 设置区卡片；无原生桥时整卡隐藏）=====
+(function(){
+ if(!window.MD_STEAM)return;
+ const card=document.getElementById('steamCard');
+ if(!card)return;
+ card.hidden=false;
+ const stateEl=document.getElementById('steamState');
+ const exitBox=document.getElementById('steamExit');
+ async function refresh(){
+  const s=await window.MD_STEAM.status();
+  exitBox.checked=s.exitWithGame!==false;
+  stateEl.textContent=!s.found?'未找到 Steam：请先登录过一次 Steam。':(s.installed?'已导入 ✓ 下次从 Steam 启动游戏会自动伴随打开。':'未导入：点“一键导入启动选项”，确认后会自动重启一次 Steam。');
+ }
+ document.getElementById('steamInstall').onclick=async()=>{const r=await window.MD_STEAM.install();if(r&&r.error)window.alert(r.error);refresh();};
+ document.getElementById('steamUninstall').onclick=async()=>{const r=await window.MD_STEAM.uninstall();if(r&&r.error)window.alert(r.error);refresh();};
+ exitBox.onchange=()=>window.MD_STEAM.setExitWithGame(exitBox.checked).then(refresh);
+ refresh();
+})();
 })();

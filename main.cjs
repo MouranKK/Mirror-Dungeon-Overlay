@@ -1,8 +1,10 @@
 'use strict';
-const { app, BrowserWindow, ipcMain, globalShortcut, Menu, Tray, nativeImage, shell, screen } = require('electron');
+const { app, BrowserWindow, ipcMain, globalShortcut, Menu, Tray, nativeImage, shell, screen, dialog } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
+const {spawn} = require('node:child_process');
+const companion = require('./steam-companion.cjs');
 const GUIDE_WEB = 'https://github.com/MouranKK/Mirror-Dungeon-Overlay';
 const ALLOWED_EXTERNAL_HOSTS = new Set([
   'limbuscompany.wiki.gg','limbuscompany.huijiwiki.com','limcogito.com',
@@ -22,7 +24,7 @@ let win;
 let tray;
 let saved;
 let exitReady = false;
-const defaults = { alwaysOnTop: true, opacity: 0.92, clickThrough: false, expanded: false, width: 390, height: 206, x: null, y: null };
+const defaults = { alwaysOnTop: true, opacity: 0.92, clickThrough: false, expanded: false, width: 390, height: 206, exitWithGame: true, x: null, y: null };
 const settingsFile = () => path.join(app.getPath('userData'), 'overlay-window.json');
 function readSettings() {
   try { const a=JSON.parse(fs.readFileSync(settingsFile(),'utf8')); return {...defaults,...a,clickThrough:false}; } catch {return {...defaults};}
@@ -114,6 +116,42 @@ const onlyThisWindow=(event)=>{
   const frame = event.senderFrame;
   if(!win || event.sender!==win.webContents || !frame || frame!==win.webContents.mainFrame || !frame.url.startsWith('file://') || !frame.url.endsWith('/web/overlay.html'))throw Error('Unauthorized frame');
 };
+// ===== Steam 伴随启动：一键导入/移除启动选项（写前备份、需关 Steam、保留用户已有选项）=====
+const steamVbsPath=__dirname.endsWith('app.asar')?path.join(process.resourcesPath,'app.unpacked',companion.VBS_NAME):path.join(__dirname,companion.VBS_NAME);
+async function steamApply(mode){
+  const steamPath=await companion.findSteamPath();
+  if(!steamPath)return {ok:false,error:'找不到 Steam 安装位置（注册表 HKCU\\Software\\Valve\\Steam 没有 SteamPath）'};
+  const configs=companion.listUserConfigs(steamPath);
+  if(!configs.length)return {ok:false,error:'找不到 Steam 账号配置，请先登录过一次 Steam'};
+  const plan=[];
+  for(const p of configs){
+    const cur=companion.readLaunchOptions(fs.readFileSync(p,'utf8'),companion.STEAM_APP_ID);
+    const next=mode==='install'?companion.buildLaunchOptions(process.execPath,steamVbsPath,cur):companion.buildUninstall(cur);
+    if(next!==cur)plan.push({p,next});
+  }
+  if(!plan.length)return {ok:true,already:true,count:0};
+  const preview=plan[0].next==null?'（删除启动选项，恢复 Steam 默认启动）':plan[0].next;
+  const steamRunning=await companion.isProcessRunning('steam.exe');
+  const detail=(steamRunning?'写入前需要关闭 Steam，完成后会自动帮你重启。\n\n':'')
+    +(mode==='install'?'将为边狱巴士写入启动选项：\n':'将把启动选项还原为：\n')+preview
+    +'\n\n修改前会自动备份原配置（localconfig.vdf.bak-mirrordungeon）。不修改任何游戏文件。';
+  const r=await dialog.showMessageBox(win,{type:'question',title:'Steam 伴随启动',message:mode==='install'?'导入 Steam 启动选项？':'移除 Steam 启动选项？',detail,buttons:['取消','确认'],defaultId:0,cancelId:0});
+  if(r.response!==1)return {ok:false,cancelled:true};
+  if(steamRunning&&!(await companion.closeSteamGracefully(20000,steamPath)))return {ok:false,error:'Steam 未在 20 秒内退出，请手动关闭 Steam 后重试'};
+  for(const {p,next} of plan)companion.applyToConfigs([p],companion.STEAM_APP_ID,next);
+  if(steamRunning){try{spawn(path.join(steamPath,'steam.exe'),[],{detached:true,stdio:'ignore'}).unref()}catch(e){console.warn('Steam restart failed:',e.message)}}
+  return {ok:true,count:plan.length};
+}
+function startGameWatcher(){
+  if(process.platform!=='win32')return;
+  let gameSeen=false,gameMiss=0;
+  setInterval(async()=>{
+    const r=await companion.processCheck(companion.GAME_PROCESS);
+    if(!r.ok)return; // tasklist 本身失败时不做判断，避免误退出
+    if(r.running){gameSeen=true;gameMiss=0;return;}
+    if(gameSeen&&saved.exitWithGame!==false&&++gameMiss>=2){exitReady=true;app.quit();}
+  },5000);
+}
 app.whenReady().then(()=>{
   if(!app.requestSingleInstanceLock()){app.quit();return;}
   createWindow();setupTray();register();
@@ -124,6 +162,24 @@ app.whenReady().then(()=>{
   ipcMain.handle('native:set-expanded',(event,v)=>{onlyThisWindow(event);return setExpanded(v)});
   ipcMain.handle('native:hide',event=>{onlyThisWindow(event);win.hide();return true});
   ipcMain.handle('native:exit',event=>{onlyThisWindow(event);exitReady=true;app.quit();return true});
+  // Steam 伴随启动 + 随游戏退出
+  ipcMain.handle('native:set-exit-with-game',(event,v)=>{onlyThisWindow(event);saved.exitWithGame=!!v;persist();notify();return {...saved}});
+  ipcMain.handle('steam:status',async event=>{
+    onlyThisWindow(event);
+    const base={exitWithGame:saved.exitWithGame!==false};
+    const steamPath=await companion.findSteamPath();
+    if(!steamPath)return {...base,found:false};
+    let installed=false,existing='';
+    for(const p of companion.listUserConfigs(steamPath)){
+      const v=companion.readLaunchOptions(fs.readFileSync(p,'utf8'),companion.STEAM_APP_ID);
+      if(v&&!existing)existing=v;
+      if(companion.isInstalled(v,process.execPath,steamVbsPath)||v.includes(`cmd /c start "" "${process.execPath}" & `))installed=true;
+    }
+    return {...base,found:true,installed,existing};
+  });
+  ipcMain.handle('steam:install',async event=>{onlyThisWindow(event);try{return await steamApply('install')}catch(e){return {ok:false,error:String(e.message||e)}}});
+  ipcMain.handle('steam:uninstall',async event=>{onlyThisWindow(event);try{return await steamApply('uninstall')}catch(e){return {ok:false,error:String(e.message||e)}}});
+  startGameWatcher();
 });
 app.on('second-instance',()=>{if(win){setPass(false);win.show();win.focus();}});
 app.on('will-quit',()=>globalShortcut.unregisterAll());

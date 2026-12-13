@@ -1,5 +1,5 @@
 'use strict';
-const {ipcRenderer}=require('electron');
+const {ipcRenderer,contextBridge}=require('electron');
 function installControls(){
   if(document.getElementById('mirror-native-controls'))return;
   const css=document.createElement('style');
@@ -39,3 +39,10 @@ function installControls(){
   ipcRenderer.invoke('native:get').then(sync);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installControls,{once:true});else installControls();
+// Steam 伴随启动：只暴露固定动作，写入内容与确认弹窗都由主进程决定
+contextBridge.exposeInMainWorld('MD_STEAM',Object.freeze({
+ status:()=>ipcRenderer.invoke('steam:status'),
+ install:()=>ipcRenderer.invoke('steam:install'),
+ uninstall:()=>ipcRenderer.invoke('steam:uninstall'),
+ setExitWithGame:v=>ipcRenderer.invoke('native:set-exit-with-game',!!v)
+}));
