@@ -126,7 +126,9 @@ fs.rmSync(dir, {recursive: true, force: true});
 
 // 11. 保留用户已有启动选项 / 读取 / 卸载还原
 const {readLaunchOptions, buildUninstall, isInstalled} = require('../steam-companion.cjs');
-const PREFIX = `wscript.exe "${VBS}" "${EXE}" `;
+const WSCRIPT = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'wscript.exe');
+const PREFIX = `"${WSCRIPT}" "${VBS}" "${EXE}" `;
+assert.strictEqual(buildLaunchOptions(EXE, VBS), PREFIX + '%command%', 'case11 full-path wscript prefix');
 assert.strictEqual(buildLaunchOptions(EXE, VBS, '-windowed'), PREFIX + '-windowed & %command%', 'case11 keep existing no %command%');
 assert.strictEqual(buildLaunchOptions(EXE, VBS, 'foo %command% bar'), PREFIX + 'foo %command% bar', 'case11 keep existing with %command%');
 const already = buildLaunchOptions(EXE, VBS);
@@ -149,4 +151,13 @@ const legacyUser = `cmd /c start "" "D:\\旧\\镜牢指挥条.exe" & -windowed &
 assert.strictEqual(buildLaunchOptions(EXE, VBS, legacyUser), PREFIX + '-windowed & %command%', 'case12 legacy keeps user opts');
 assert.strictEqual(buildUninstall(legacyUser), '-windowed & %command%', 'case12 legacy uninstall');
 
-console.log('steam-companion: 全部 12 组断言通过');
+// 13. 裸 wscript.exe 格式（Steam 报可执行文件缺失的那版）迁移到全路径
+const bare = `wscript.exe "${VBS}" "${EXE}" %command%`;
+assert.strictEqual(buildLaunchOptions(EXE, VBS, bare), PREFIX + '%command%', 'case13 bare migrated');
+const bareUser = `wscript.exe "${VBS}" "${EXE}" -windowed & %command%`;
+assert.strictEqual(buildLaunchOptions(EXE, VBS, bareUser), PREFIX + '-windowed & %command%', 'case13 bare keeps user opts');
+assert.strictEqual(buildUninstall(bare), null, 'case13 bare uninstall');
+assert(isInstalled(bare), 'case13 bare counts as installed');
+assert(isInstalled(`wscript.exe "${VBS}" "D:\\旧\\镜牢指挥条.exe" %command%`), 'case13 stale path counts as installed');
+
+console.log('steam-companion: 全部 13 组断言通过');

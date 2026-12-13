@@ -39,12 +39,17 @@ async function findSteamPath() {
 }
 
 // wscript 是 GUI 程序：不产生控制台窗口；vbs 内隐藏等待游戏退出，Steam 仍能记录游戏时长
-function launchPrefix(exePath, vbsPath) {
-  return `wscript.exe "${vbsPath}" "${exePath}" `;
+// 必须写全路径：Steam 对启动选项里带 .exe 的首 token 按游戏目录做存在性检查，裸 wscript.exe 会报"可执行文件缺失"(AppError_28)
+function wscriptExe() {
+  return path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'wscript.exe');
 }
 
-// 本工具加过的前缀（新版 wscript / 旧版 cmd），用于迁移和卸载
-const OUR_PREFIX_RE = /^(?:wscript\.exe "[^"]*steam-launch\.vbs" "[^"]*" |cmd \/c start "" "[^"]*(?:MirrorDungeonOverlay|镜牢指挥条)\.exe" & )/;
+function launchPrefix(exePath, vbsPath) {
+  return `"${wscriptExe()}" "${vbsPath}" "${exePath}" `;
+}
+
+// 本工具加过的前缀（全路径 wscript / 裸 wscript / 旧版 cmd），用于迁移和卸载
+const OUR_PREFIX_RE = /^(?:(?:"[^"]*\\wscript\.exe"|wscript\.exe) "[^"]*steam-launch\.vbs" "[^"]*" |cmd \/c start "" "[^"]*(?:MirrorDungeonOverlay|镜牢指挥条)\.exe" & )/;
 
 function stripOurPrefix(current) {
   const m = current.match(OUR_PREFIX_RE);
@@ -69,8 +74,9 @@ function buildUninstall(current) {
   return t;
 }
 
-function isInstalled(options, exePath, vbsPath) {
-  return options.startsWith(launchPrefix(exePath, vbsPath));
+// 任一历史格式都算已导入（含旧路径/旧格式；点导入时会重建成当前路径的全路径格式）
+function isInstalled(options) {
+  return OUR_PREFIX_RE.test(options);
 }
 
 function readLaunchOptions(text, appId) {
