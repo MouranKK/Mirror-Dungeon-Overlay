@@ -10,7 +10,8 @@
     "start": "electron .",
     "verify": "node scripts/verify-source.cjs",
     "audit:deps": "npm audit --audit-level=high",
-    "build:win": "electron-builder --win portable --x64 --publish never"
+    "build:win": "electron-builder --win portable --x64 --publish never",
+    "build:win:installer": "electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
     "electron": "45.4.1",
@@ -31,13 +32,23 @@
     "asar": true,
     "win": {
       "target": [
-        "portable"
+        "portable",
+        "nsis"
       ],
       "icon": "app.ico",
       "artifactName": "MirrorDungeonOverlay-${version}-${arch}.${ext}"
     },
     "portable": {
       "artifactName": "MirrorDungeonOverlay-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "镜牢指挥条",
+      "language": "2052",
+      "artifactName": "MirrorDungeonOverlay-Setup-${version}-${arch}.${ext}"
     }
   }
 }
