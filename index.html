@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>镜牢指挥条 · 边狱巴士镜牢攻略助手</title>
+<link rel="icon" href="./overlay-icon-192.png?v=1.16.1">
+<meta name="description" content="边狱巴士镜牢 15 层攻略助手：每层走哪个卡包、拿什么饰品、商店买什么。根据 B站UP主 锈町Rusty 的视频整理，可在线使用，也可下载电脑悬浮窗版。">
+<script>/* 分享码链接（?cg=…）直接进工具 */
+if(/[?&]cg=/.test(location.search))location.replace('overlay.html'+location.search+location.hash);</script>
+<style>
+:root{--bg:#0f1826;--card:#16233a;--card2:#1b2b46;--line:#2a3d5c;--text:#e3ebf6;--sub:#9fb2cc;--acc:#8fc1ff;--acc2:#5b9bf0;--warn:#f2c46d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(15,24,38,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+nav .logo{font-weight:700;font-size:18px;color:var(--text);text-decoration:none;margin-right:auto}
+nav .logo b{color:var(--acc)}
+nav a.l{color:var(--sub);text-decoration:none;font-size:15px}
+nav a.l:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:10px;font-size:16px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--text);background:var(--card2);cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn.main{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.btn.main:hover{background:#6eaaf7}
+.btn.sm{padding:7px 14px;font-size:14px;font-weight:500}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/theme-banners/noir-workshop.jpg) center/cover;opacity:.28}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 25%,rgba(15,24,38,.55))}
+.hero .wrap{position:relative;z-index:1;padding:72px 20px 64px}
+.tag{display:inline-block;font-size:13px;color:var(--warn);border:1px solid rgba(242,196,109,.45);border-radius:20px;padding:2px 12px;margin-bottom:14px}
+h1{font-size:44px;line-height:1.2;margin:0 0 12px}
+.hero p{font-size:18px;color:var(--sub);max-width:600px;margin:0 0 28px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero small{display:block;margin-top:18px;color:var(--sub);font-size:13px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:26px;margin:0 0 6px}
+.lead{color:var(--sub);margin:0 0 26px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--sub);font-size:15px}
+.card .ic{font-size:24px;color:var(--acc);margin-bottom:6px}
+.teams{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.team{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;text-decoration:none;color:var(--text);font-size:14px}
+.team:hover{border-color:var(--acc)}
+.team img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--card2);display:block;margin:0 auto 8px}
+.team small{display:block;color:var(--sub);font-size:12px}
+.dl .card{display:flex;flex-direction:column;gap:10px}
+.dl .card p{flex:1}
+.rec{font-size:12px;color:#0f1826;background:var(--acc);border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.steps{margin:20px 0 0;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--sub);font-size:15px}
+.steps ol{margin:6px 0 0;padding-left:20px}
+.news{margin-top:20px;display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.news ul{margin:8px 0 0;padding-left:20px;color:var(--sub)}
+.ver{font-size:13px;color:var(--acc)}
+.fb{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.fb .card{display:flex;flex-direction:column;gap:12px}
+.fb code{font:15px/1.4 ui-monospace,Consolas,monospace;color:var(--text);background:var(--card2);border-radius:6px;padding:4px 8px;word-break:break-all}
+.fb .b{display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--acc2);color:#fff;padding:8px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{padding:32px 0 48px;color:var(--sub);font-size:13px}
+footer p{margin:4px 0}
+@media(max-width:720px){
+ nav a.l.hide{display:none}
+ h1{font-size:32px}
+ .hero .wrap{padding:44px 20px 40px}
+ .hero p{font-size:16px}
+ .news{grid-template-columns:1fr}
+ section{padding:40px 0}
+}
+a.up{color:#8fc1ff;text-decoration:underline;text-underline-offset:3px}a.up:hover{color:#fff}
+
+[hidden]{display:none!important}
+#resume{display:block;width:fit-content;margin-top:16px;padding:9px 15px;background:#121e30dd;border:1px solid #526482;border-left:3px solid var(--warn);border-radius:6px;text-decoration:none;color:var(--text)}
+#resume:hover{color:var(--warn)}
+.matchHead,#types{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.matchHead h2{margin:0 auto 0 0}
+#teams button,#ownQuery{background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;cursor:pointer;padding:8px 13px;border-radius:8px}
+#teams button:hover,#teams button[aria-pressed=true]{border-color:var(--acc);background:#284464}
+#ownPanel{margin-bottom:20px}
+#ownQuery{box-sizing:border-box;width:100%;cursor:text}
+#ownGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:6px;max-height:36vh;overflow:auto;padding:8px 0}
+#ownGrid button{font-size:13px;position:relative;padding:6px}
+#ownGrid img{display:block;width:46px;height:46px;margin:0 auto 4px;border-radius:6px}
+#ownGrid button[aria-pressed=true]:before{content:'✓';position:absolute;top:2px;left:6px;color:#c1ecbd}
+.rank{display:block;color:#f4c393;font-size:13px;margin-top:6px}
+.rank.ready{color:#97e0bf}
+.hero .btn.main{color:#071a32}
+@media(max-width:520px){.hero .btn{font-size:14px;padding:10px 12px}.hero .row{gap:6px}#types button{font-size:13px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#top"><img src="overlay-icon-mark.png" alt="" width="24" height="24" style="object-fit:contain;vertical-align:-5px;margin-right:4px"> 镜牢指挥条</a>
+ <a class="l hide" href="#features">功能</a>
+ <a class="l hide" href="#teams">选队</a>
+ <a class="l hide" href="#download">下载</a>
+ <a class="l hide" href="#news">更新</a>
+ <a class="l" href="#feedback">反馈</a>
+ <a class="btn sm main" href="overlay.html">在线使用</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <span class="tag">网页版 · 免费</span>
+ <h1>边狱巴士镜牢<br>15 层攻略助手</h1>
+ <p>按队伍和楼层查看卡包路线、目标饰品和商店建议。<br>根据 B站UP主 <a class="up" href="https://space.bilibili.com/163533494" target="_blank" rel="noopener">锈町Rusty</a> 的视频整理。</p>
+ <div class="row">
+  <a class="btn main" href="overlay.html">▶ 在线使用</a>
+  <a class="btn" href="overlay.html?library=1">资料库</a>
+  <a class="btn" href="#download">⬇ 下载电脑版</a>
+ </div>
+ <a hidden id="resume" href="overlay.html?resume=1"></a>
+ <small>手机、电脑浏览器都能直接用；电脑版是开在游戏旁边的悬浮窗，不联网也能用。</small>
+</div></header>
+
+<section id="features"><div class="wrap">
+ <h2>功能介绍</h2>
+ <p class="lead">从选队到第 15 层，随时查询本局攻略。</p>
+ <div class="grid">
+  <div class="card"><div class="ic">◆</div><h3>每层卡包路线</h3><p>14 支队伍的 15 层路线；开局观测换了，路线会跟着变。</p></div>
+  <div class="card"><div class="ic">◆</div><h3>饰品和商店</h3><p>每层要拿的饰品和获取方式，商店只列这一层买得到的。</p></div>
+  <div class="card"><div class="ic">◆</div><h3>问号事件</h3><p>每个选项要过什么检定、给什么饰品，会阵亡的有提示。</p></div>
+  <div class="card"><div class="ic">◆</div><h3>自己做攻略</h3><p>自己排人格、站位和 15 层卡包，用分享码发给别人。</p></div>
+ </div>
+</div></section>
+
+<section id="teams"><div class="wrap">
+ <div class="matchHead"><h2>队伍选择</h2><button class="btn sm" id="matchToggle" aria-expanded="false" aria-controls="ownPanel">登记已有人格</button></div>
+ <p class="lead" id="matchStatus">点击队伍进入攻略。登记后优先显示可组阵容，仅核对前场及指定成员，后台单独选择。</p>
+<div id="ownPanel" hidden><input type="search" id="ownQuery" aria-label="筛选人格" placeholder="搜索人格名称或简称"><div id="ownGrid"></div></div>
+<div id="types"><button data-type="all" aria-pressed="true">全部 14</button><button data-type="group">组队 6</button><button data-type="solo">单通 / 伪单通 8</button></div>
+ <div class="teams" id="teamList"></div>
+</div></section>
+
+<section id="download" class="dl"><div class="wrap">
+ <h2>下载电脑版</h2>
+ <div class="grid" style="margin-top:20px">
+  <div class="card"><h3>CNB</h3><p>国内免费下载，下载速度慢请用这个。</p><a class="btn sm main" href="https://cnb.cool/MouranKK/Mirror-Dungeon-Overlay/-/releases" target="_blank" rel="noopener">打开下载页</a></div>
+  <div class="card"><h3>Mirror 酱</h3><p>第三方付费高速下载；也可在电脑版“设置 → 更新”填 CDK 加速更新。</p><a class="btn sm" href="https://mirrorchyan.com/zh/projects?rid=MirrorDungeonOverlay" target="_blank" rel="noopener">前往 Mirror 酱</a></div>
+  <div class="card"><h3>GitHub</h3><p>国际源备用下载。</p><a class="btn sm" href="https://github.com/MouranKK/Mirror-Dungeon-Overlay/releases" target="_blank" rel="noopener">打开下载页</a></div>
+ </div>
+ <div class="steps"><b style="color:var(--text)">怎么用</b>
+  <ol>
+   <li>下载后完整解压，打开「程序」文件夹，双击 镜牢指挥条.exe。</li>
+   <li>Windows 提示“未知发布者”时，点“更多信息 → 仍要运行”。</li>
+   <li>游戏请用“无边框窗口”，独占全屏时悬浮窗盖不上。</li>
+   <li>以后有新版本，在程序里点“一键更新”就行。</li>
+  </ol>
+ </div>
+</div></section>
+
+<section id="news"><div class="wrap">
+ <h2>最近更新</h2>
+ <div class="news">
+  <div class="card"><span class="ver">1.16.8</span><h3>卡包不再重复、饰品页更好找</h3>
+   <ul><li>修复卡包重复：1–15 层同一个卡包只出现一次。</li>
+   <li>卡包说明更短，提到的饰品都有图。</li>
+   <li>饰品页可以按楼层看，也能按合成、等级筛选。</li>
+   <li>自己做攻略：选完卡包不再自动跳层，排版更紧凑。</li>
+   <li>修复换队后手选卡包和开局设置丢失、部分文字发糊。</li></ul></div>
+  <div class="card"><span class="ver">1.16.7</span><h3>认商店饰品、窗口变透明</h3>
+   <ul><li>桌面版新增认商店饰品：打开商店按 Ctrl+Alt+E，认出货架上的饰品，点“详情”看效果、来源和配方。</li>
+   <li>窗口变透明：能看到后面的游戏，深浅可在“⋯”里调。</li>
+   <li>新增贴边自动收起：把窗口拖到屏幕左、右或上边，鼠标移开变成一条，移上去展开（在“⋯”里打开）。</li>
+   <li>认卡包更准：改进“20区的奇迹”等暗色卡包的识别，识别时显示进度条。</li></ul></div>
+  <div class="card"><span class="ver">1.16.6</span><h3>更流畅、合成页重做</h3>
+   <ul><li>换层、换队耗时减少约 75%，点“已获得”立刻打勾。</li>
+   <li>饰品合成页按楼层列出本队可合的饰品和材料，推荐更准。</li>
+   <li>修复：绝望罗、花札玛、狼夫部分开局观测下，第 1 层路线不合适。</li></ul></div>
+  <div class="card"><span class="ver">1.16.5</span><h3>合成标明人数、阵容页更清楚</h3>
+   <ul><li>每件合成饰品写明要几人上场；单通队人数不够、合了没效果的，单独收到最下面。</li>
+   <li>阵容页重复的话合成一句，“换阵容”按钮更醒目。</li>
+   <li>手机版：看饰品详情不再冒出蓝条；“自己做攻略”不再超出屏幕，字号收成一个按钮。</li></ul></div>
+  <div class="card"><span class="ver">1.16.4</span><h3>窗口更稳、页面以图为主</h3>
+   <ul><li>窗口大小由你决定：换层、翻页不再忽大忽小，放不下就滚动。</li>
+   <li>饰品改成图片格子，楼层页图标标出等级和体系。</li>
+   <li>各队提示改短、分点。</li></ul></div>
+  <div class="card"><span class="ver">1.16.3</span><h3>一键识屏正式上线</h3>
+   <ul><li>桌面版顶栏新增「一键识屏」：点一下（或按 Ctrl+Alt+Q）截一次屏，自动认出卡包和问号事件；只在你点的时候识别，不读内存、不上传。</li>
+   <li>修复「我的攻略」里点楼层饰品后，展开的详情栏自动收起的问题。</li>
+   <li>修复网站首页上传后被工具页替换的问题。</li></ul></div>
+  <div class="card"><span class="ver">1.16.2</span><h3>自由拖边改大小与紧凑排版优化</h3>
+   <ul><li>修复无边框透明窗口无法拖边调整大小的问题，新增 8 方向自由缩放热区，低透明度下顶栏仍可稳定拖动。</li>
+   <li>默认打开与切层始终保持 100% 原始字号，高分屏自动精准贴合卡片高度；仅在手动拖矮或拖窄窗口时自动等比缩放装进框内，拉高或切层后自动恢复 100%。</li>
+   <li>优化迷你窗字号层级与矮窗紧凑排版，合并改选提示条与「换包 / 全路线」按钮为一行，并消除底部多余留白与横向滚动条。</li></ul></div>
+  <div class="card"><span class="ver">1.16.1</span><h3>常驻饰品合成、换层提醒与独立透明度</h3>
+   <ul><li>新增常驻「饰品合成」页签（替换原「收集核对」），直接查看本队体系合成表；整局核对改为默认收起并取消分级。</li>
+   <li>新增「换层饰品提醒」（默认关闭，可在「⋯ 设置」手动开启）；删掉底部旧搜索框，统一使用顶部 🔍 搜索。</li>
+   <li>桌面端支持「背景 / 文字框 / 文字」三项独立调透明；精简说明只留卡包图与卡包名；补齐 11 条专属问号事件，网页端刷新红巴士图标并优化多屏适配与更新回滚。</li></ul></div>
+  <div class="card"><span class="ver">1.16</span><h3>界面优化与体验修复</h3>
+   <ul><li>修复「我的攻略」缩成一条框后展开按钮消失、重启也无法恢复的问题，系统托盘右键同步新增「退出一条框」。</li>
+   <li>修复手动改选其他卡包时，卡包要点错误沿用原推荐路线说明的问题，并明确标注「已改选」。</li>
+   <li>手机端开局页与「我的攻略」排版优化，备选人格直接并排显示；网页端标签页与下载区更简洁。</li></ul></div>
+ </div>
+</div></section>
+
+<section id="feedback"><div class="wrap">
+ <h2>反馈问题</h2>
+ <p class="lead">发现攻略写错、工具出问题，或者有想要的功能，都欢迎告诉我。</p>
+ <div class="fb">
+  <div class="card"><h3>QQ 群</h3><code id="qq">1104632860</code>
+   <div class="b"><button class="btn sm main" type="button" data-copy="qq">复制群号</button></div>
+   <p style="font-size:13px">在 QQ 里搜索群号加入，反馈和交流都可以在群里说。</p></div>
+  <div class="card"><h3>作者 QQ</h3><code id="myqq">371294431</code>
+   <div class="b"><button class="btn sm main" type="button" data-copy="myqq">复制 QQ 号</button></div>
+   <p style="font-size:13px">也可以直接加作者 QQ 反馈。</p></div>
+  <div class="card"><h3>反馈时最好写上</h3>
+   <p>用的哪支队伍、第几层、哪个页签，看到了什么、本来应该是什么。附一张截图最好。</p></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <p>攻略内容是 AI 根据 B站UP主 <a class="up" href="https://space.bilibili.com/163533494" target="_blank" rel="noopener">锈町Rusty</a> 的视频整理的，不保证完全正确，请以原视频为准。</p>
+ <p>部分饰品、卡包、Boss、事件和人格资料整理自 <a class="up" href="https://limbuscompany.wiki.gg" target="_blank" rel="noopener">Limbus Company Wiki</a>，按 <a class="up" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-SA 4.0</a> 许可使用，内容经过翻译和整理；整理后的这部分资料同样按 CC BY-SA 4.0 提供。</p>
+ <p>中文名称来自零协会汉化。游戏图片和文字版权归 Project Moon。</p>
+ <p>本工具免费，不是游戏官方或视频作者的官方软件。制作：MouranKK</p>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+ var T=window.MD_HOME_TEAMS=[['burnVideo','烧震','拇指×黎明','dawnofficefixerfaust'],['wedgeVideo','楔子呼震','楔子×黎明','wedgeofficerepoutis'],['crimsonRing','红神血充环指','组队','hautecouturethecrimsongodoflerougesinclair'],['noirCharge','充能震颤黑派','组队','hautecouturelenoirbrandmanagerdonquixote'],['middleTeam','超级中指','组队','thehouseofspidersthemiddlenursefatheroutis'],['poiseRuptureTeam','呼破体系队','组队','thelordofhongyuanhonglu'],['pinkyVideo','小指良','伪单通','bladeofthehouseofspidersryoshu'],['crimsonSinclair','红神辛','单通','hautecouturethecrimsongodoflerougesinclair'],['jeongIshmael','花札玛','单通','jeongsofficerepishmael'],['noirHonglu','经理宝','单通','hautecouturelenoir3fpublicaddressroomhonglu'],['noirYisang','黑派箱','单通','hautecouturelenoirb3fdryingroomyisang'],['wildHeathcliff','狼夫','单通','wildhuntheathcliff'],['wedgeOutis','楔子奥','单通','wedgeofficerepoutis'],['despairRodion','绝望罗','单通','lobotomyegotheswordsharpenedwithtearsrodion']];
+ document.getElementById('teamList').innerHTML=T.map(function(t){return '<a class="team" href="overlay.html?team='+t[0]+'"><img src="assets/wiki/ids/'+t[3]+'.png" alt="" loading="lazy">'+t[1]+'<small>'+t[2]+'</small></a>'}).join('');
+ var toast=document.getElementById('toast'),tm;
+ function say(s){toast.textContent=s;toast.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('on')},1800)}
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var v=document.getElementById(b.dataset.copy).textContent.trim();
+  (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){say('已复制：'+v)},function(){var r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));getSelection().removeAllRanges();getSelection().addRange(r);say('已选中，按 Ctrl+C 复制')})});
+})();
+</script>
+<script src="./home-match.js?v=R99"></script></body>
+</html>
