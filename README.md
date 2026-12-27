@@ -38,6 +38,12 @@
 - 饰品、卡包、事件资料和图片：limbuscompany.wiki.gg；中文名称：零协会汉化（LocalizeLimbusCompany）；商店推荐参考贴吧和日服攻略 wiki。
 - 游戏版权归 Project Moon。本工具免费，不是官方或视频作者的官方软件，请勿用于商业用途。
 
+## 特别感谢
+
+[Abel (@qazmlpqazmlpqazmlp)](https://github.com/qazmlpqazmlpqazmlp)
+
+感谢提供安卓悬浮窗早期试用版、交互建议与实机测试。
+
 ## 关于这个仓库
 
 这里是最新版（1.14）的源码，`src/` 就是程序本体，开发说明见 `开发说明.md`。**普通玩家请直接用网站，或下载 Releases 里的压缩包**，不需要看源码。
