@@ -1,0 +1,28 @@
+/* 自动生成，不要手改：tools/gen-android-see.cjs */
+html.mdFloat,html.mdFloat body{background-color:transparent}
+html.mdFloat #mdScene{opacity:var(--md-bg-a,.92)}
+html.mdFloat[data-md-bg-low="1"] #mdScene{opacity:0!important}
+html.mdFloat:not(.mdStrip) body{background-color:color-mix(in srgb,var(--tt-bg,var(--bg,#101b2b)) calc(var(--md-bg-a,.92)*100%),transparent)!important}
+html.mdFloat #app .toolbar{background-color:color-mix(in srgb,var(--tt-bar,#142336) calc(max(var(--md-bg-a,.92),0.02)*100%),transparent)!important}
+html.mdFloat #app #r23floors,html.mdFloat #app .r14nav{background-color:color-mix(in srgb,var(--tt-bar,#142336) calc(var(--md-bg-a,.92)*100%),transparent)!important}
+html.mdFloat #app :is(.sheet,.extras,.reference,.r14page,.r14rail,.summary,.phases){background-color:color-mix(in srgb,var(--tt-bg,var(--bg,#101b2b)) calc(var(--md-bg-a,.92)*100%),transparent)!important}
+html.mdFloat #app :is(.panelCard,.r58main,.r58cand,.r22tile,.r22ing,.r16route,.r13rankcol,.r26sup,.r55row,.r20lineup,.r36fold,.r54alt,.r22advrow,.r77card,.r77page,.r102-pack,.r102-ev,.r66hud,.r37lateBox,.r38card,.r28tcard,.r37font,.r37fb,.visual,.listRow,.r29sec,.r104fu){background-color:color-mix(in srgb,var(--tt-panel,var(--panel,#1a2a3e)) calc(var(--md-card-a,.94)*100%),transparent)!important}
+html.mdFloat #app :is(.r13tile,.r55id,.r26id,.r16info,.atlas-inline-link):not(.on,[aria-pressed="true"]){background-color:color-mix(in srgb,var(--tt-panel2,var(--panel2,#22354a)) calc(var(--md-card-a,.94)*100%),transparent)!important}
+html.mdFloat[data-md-bg-low="1"] #app{text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 5px rgba(0,0,0,.6)}
+html.mdFloat:not(.mdStrip):not(#x) #mdScene{display:block;background:none!important;opacity:.3!important;-webkit-mask-image:linear-gradient(transparent calc(var(--r117end,60vh) + 6px),#000 calc(var(--r117end,60vh) + 40px))}
+html.mdFloat:not(#x):has(#reference:not([hidden]),#r92s:not([hidden])) #mdScene{display:none!important}
+html.mdFloat:not(#x) #app :is(.r14packrow,.r58layout,.r14page,.sheet,.reference,.extras,.panelCard){background-image:none!important}
+html.mdFloat:not(.mdStrip):not(#x) body{background-image:none!important}
+html.mdFloat:not(.mdStrip):not(#x) #app :is(.toolbar,.r58main){background-image:none!important}
+html.mdFloat:not(.mdStrip):not(#x):not(#y) #app .r14page{background-image:linear-gradient(color-mix(in srgb,var(--tt-bg,#101b2b) calc(var(--md-bg-a,.4)*60%),transparent) 0 0)!important;background-size:100% var(--r86h,100%)!important;background-position:0 0!important;background-repeat:no-repeat!important;background-attachment:local!important}
+html.mdFloat:not(.mdStrip):not(#x):not(#y) #app #reference,html.mdFloat:not(#x):not(#y) #r92s{background:color-mix(in srgb,var(--tt-bg,#101b2b) calc(var(--md-bg-a,.4)*60%),transparent)!important}
+html.mdFloat:not(.mdStrip):not(#x) #app .toolbar{background-color:color-mix(in srgb,var(--tt-bar,#142336) calc(var(--md-card-a,.8)*100%),transparent)!important}
+html.mdFloat:not(.mdStrip):not(#x) #app :is(.sheet,.extras,.reference,.r14page,.r14rail,.summary,.phases,#r23floors,.r14nav){background-color:transparent!important}
+html.mdFloat:not(#x) #app .r115c{background:color-mix(in srgb,var(--tt-panel,#162538) calc(var(--md-card-a,.8)*100%),transparent)}
+html.mdFloat:not(#x) #app,html.mdFloat:not(#x) #r92s{--md-edge:calc(clamp(0,(.6 - var(--md-bg-a,.4))/.45,1)*1.1px);text-shadow:calc(var(--md-edge)*1) calc(var(--md-edge)*0) 0 #000,calc(var(--md-edge)*-1) calc(var(--md-edge)*0) 0 #000,calc(var(--md-edge)*0) calc(var(--md-edge)*1) 0 #000,calc(var(--md-edge)*0) calc(var(--md-edge)*-1) 0 #000,calc(var(--md-edge)*0.7) calc(var(--md-edge)*0.7) 0 #000,calc(var(--md-edge)*-0.7) calc(var(--md-edge)*0.7) 0 #000,calc(var(--md-edge)*0.7) calc(var(--md-edge)*-0.7) 0 #000,calc(var(--md-edge)*-0.7) calc(var(--md-edge)*-0.7) 0 #000,0 1px 2px #000,0 0 3px rgba(0,0,0,.85)} /* 越透，字的黑边越粗：60% 没有，15% 最粗 */
+html.mdFloat :is(#app,#r92s) button{text-shadow:inherit} /* 浏览器默认会去掉按钮里字的阴影 */
+html.mdFloat:not(.mdStrip):not(#x):has(#r92s:not([hidden])) #app{visibility:hidden}
+html.mdFloat:not(#x) #r92s :is(.r92g,.r92grp,.r92q){background-color:color-mix(in srgb,var(--tt-panel,#1c2d42) calc(var(--md-card-a,.8)*100%),transparent)!important}
+html.mdFloat:not(#x) #r92s .r92tabs{background-image:none!important;background-color:transparent!important}
+html.mdFloat:is(.r60set,:has(#reference:not([hidden])):not(.mdStrip)):has(#reference:not([hidden])) #app *{visibility:hidden}
+html.mdFloat:is(.r60set,:has(#reference:not([hidden])):not(.mdStrip)):has(#reference:not([hidden])) #app :is(.toolbar,.toolbar *,#reference,#reference *){visibility:visible}
