@@ -1,55 +1,55 @@
-# 镜牢指挥条（测试版）
+<p align="center">
+  <img src="docs/home/banner.png" width="100%" alt="镜牢指挥条 · 边狱巴士镜牢攻略助手 · 18 支队伍 · 15 层路线 · 免费使用">
+</p>
 
-> **测试版，不保证完全正确。** 攻略内容是 AI 根据B站UP主 锈町Rusty 的视频整理的，请以原视频为准，发现错误欢迎反馈。
+<p align="center">
+  <a href="https://jinglaozh.cn"><img src="docs/home/web.png" width="138" alt="打开网页版"></a>　<a href="https://github.com/MouranKK/Mirror-Dungeon-Overlay/releases/latest"><img src="docs/home/windows.png" width="131" alt="下载电脑版"></a>　<a href="#安卓版"><img src="docs/home/android.png" width="135" alt="安卓版试用说明"></a>
+</p>
 
-《边狱巴士》（Limbus Company）镜牢 15 层攻略助手：选好队伍和楼层，告诉你这一层走哪个卡包、拿哪些饰品、商店买什么。免费。
+<p align="center">选好队伍和楼层，就能查这一层走哪个卡包、拿哪些饰品、商店买什么。</p>
 
-## 在线使用
+| ![队伍阵容](docs/home/team.png) | ![各层饰品](docs/home/gifts.png) | ![我的攻略](docs/home/guide.png) |
+| :---: | :---: | :---: |
+| **选队伍**<br>核对阵容和缺少的人格 | **查饰品**<br>看获取方式和合成材料 | **做攻略**<br>排好路线，用分享码发给朋友 |
 
-**网站：[https://jinglaozh.cn](https://jinglaozh.cn)**　手机、电脑浏览器打开就能用，不用下载。
+## 第一次使用
 
-## 下载电脑版
+| 平台 | 怎么开始 |
+| --- | --- |
+| [网页版](https://jinglaozh.cn) | 手机、电脑都能直接打开。先选作者和队伍，再切到当前楼层。 |
+| [电脑版](https://github.com/MouranKK/Mirror-Dungeon-Overlay/releases/latest) | 下载以 `Setup.exe` 结尾的安装程序，双击安装。也可以下载压缩包，完整解压后打开「程序」文件夹，双击 `镜牢指挥条.exe`。 [国内备用下载](https://cnb.cool/MouranKK/Mirror-Dungeon-Overlay/-/releases) |
+| [安卓版](#安卓版) | 悬浮窗小范围试用中，暂未开放公开下载。 |
 
-电脑版是开在游戏旁边的悬浮窗，不联网也能用。
+电脑版可离线使用。游戏建议选「无边框窗口」，以后在指挥条里点「一键更新」即可。程序尚未签名，安装时可能提示「未知发布者」。
 
-- 到右侧 **Releases** 下载最新版本的压缩包
-- 下载速度慢请去：https://cnb.cool/MouranKK/Mirror-Dungeon-Overlay/-/releases
+### 安卓版
 
-完整解压后打开「程序」文件夹，双击 `镜牢指挥条.exe`。以后有新版本，在程序里点“一键更新”就行。
+小卡片显示当前楼层和卡包，点开看完整攻略，长按小卡片缩成悬浮球。安卓悬浮窗仍在测试，欢迎在[问题反馈](https://github.com/MouranKK/Mirror-Dungeon-Overlay/issues)中附上机型、安卓版本和操作步骤。
 
-- 程序没有数字签名，Windows 提示“未知发布者”时点“更多信息 → 仍要运行”。
-- 游戏请用“无边框窗口”。
-- 不读取游戏内存、不扫描画面、不修改游戏文件。
+## 攻略与工具
 
-## 功能
+- **逐层路线**　从第 1 层到第 15 层查看推荐卡包和备选，开局观测变化时路线也会调整。
+- **卡包与商店**　查首领抗性、弱点、问号事件和专属饰品。商店只列本层能买到的饰品。
+- **自建攻略**　安排人格、站位、开局选择、卡包和制约，生成分享码。
+- **电脑版一键识屏**　点击时才截取一次画面，在本机识别卡包或商店饰品，截图不上传。不读取游戏内存，不修改游戏文件。
 
-- **14 支队伍的 15 层路线**：烧震、楔子呼震、红神血充环指、充能震颤黑派、超级中指、呼破体系队、小指良、红神辛、花札玛、经理宝、黑派箱、狼夫、楔子奥、绝望罗
-- **自己做攻略**：排人格、站位、几破、EGO，15 层卡包和制约，用分享码发给别人，也能直接当队伍用
-- **卡包详情**：Boss 抗性和弱点、专属饰品、问号事件（游戏中文原文）
-- **我的人格**：登记拥有的人格，队伍卡直接显示能不能玩、缺谁
-- 开局观测换了，路线会跟着变；每层要拿的饰品、获取方式和合成材料
-- 商店只列这一层买得到的饰品，附作者推荐和通用好饰品
-- 11–15 层制约、收集核对、事件和饰品搜索、新手引导
-- 各队专属背景和配色
+## 攻略来源
 
-## 资料来源
+两位作者的路线和推荐分开收录。攻略文字由 AI 根据作者的哔哩哔哩视频整理，可能存在错误，请以原视频为准。
 
-- 各队路线和推荐整理自 B站UP主 锈町Rusty 的 15 牢视频，文字为 AI 整理，不是作者原话，请以原视频为准。
-- 饰品、卡包、事件资料和图片：limbuscompany.wiki.gg；中文名称：零协会汉化（LocalizeLimbusCompany）；商店推荐参考贴吧和日服攻略 wiki。
-- 游戏版权归 Project Moon。本工具免费，不是官方或视频作者的官方软件，请勿用于商业用途。
+| 作者 | 收录队伍 |
+| --- | --- |
+| 锈町Rusty（16 支） | 烧震、楔子呼震、红神血充环指、充能震颤黑派、超级中指、呼破体系队、小指良、红神辛、花札玛、经理宝、黑派箱、狼夫、楔子奥、绝望罗、醉辛、黑派玛 |
+| 光翼展开怪（2 支） | 呼吸破裂队、呼吸震颤队 |
+
+饰品、卡包、事件资料及图片来自 [Limbus Company Wiki](https://limbuscompany.wiki.gg/)，中文名称采用零协会汉化（LocalizeLimbusCompany）。游戏版权归 Project Moon。本工具为非官方免费项目，请勿商用。
 
 ## 特别感谢
 
-[Abel (@qazmlpqazmlpqazmlp)](https://github.com/qazmlpqazmlpqazmlp)
+感谢 [**厌倦&怠惰 Abel**](https://github.com/qazmlpqazmlpqazmlp) 提供安卓悬浮窗早期试用版、交互建议与实机测试。
 
-感谢提供安卓悬浮窗早期试用版、交互建议与实机测试。
+## 关于仓库
 
-## 关于这个仓库
+仓库中的源码为 1.14，晚于该版本的改动尚未同步。玩家请直接使用[网页版](https://jinglaozh.cn)或下载[电脑版 1.17.5](https://github.com/MouranKK/Mirror-Dungeon-Overlay/releases/latest)。
 
-这里是最新版（1.14）的源码，`src/` 就是程序本体，开发说明见 `开发说明.md`。**普通玩家请直接用网站，或下载 Releases 里的压缩包**，不需要看源码。
-
-想帮忙改进欢迎提 Pull Request，请基于这份最新源码修改。
-
-## 反馈
-
-发现路线、饰品、事件有错误，欢迎在 Issues 里提出，或者在贴吧发帖下方回复。
+[开发说明](开发说明.md) · [反馈问题](https://github.com/MouranKK/Mirror-Dungeon-Overlay/issues)
