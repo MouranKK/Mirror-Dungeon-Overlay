@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111c2b">
+<meta name="description" content="边狱公司15层镜牢：Game Bar超小悬浮攻略，图片、卡包、商店、合成与制约">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="镜牢指挥条">
+<meta property="og:title" content="镜牢指挥条 · 15 层镜牢攻略工具">
+<meta property="og:description" content="边狱巴士 15 层镜牢每层卡包、饰品、商店、合成与制约速查，支持自制攻略分享码导入。">
+<meta property="og:url" content="https://jinglaozh.cn/overlay.html">
+<meta property="og:image" content="https://jinglaozh.cn/overlay-icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="shortcut icon" href="./favicon.ico">
+<link rel="icon" href="./overlay-icon-192.png?v=1.16.1">
+<link rel="apple-touch-icon" href="./overlay-icon-192.png?v=1.16.1">
+<link rel="manifest" href="./overlay-manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="镜牢指挥条">
+<link rel="stylesheet" href="./overlay.css?v=dab5ed53">
+<link rel="stylesheet" href="./mobile.css?v=0be41955">
+<link rel="stylesheet" href="./team-themes.css?v=3911f728">
+<link rel="stylesheet" href="./custom-guide.css?v=70308069">
+<link rel="stylesheet" href="./held-scan.css?v=5d9377de">
+<link rel="stylesheet" href="./floor-follow.css?v=870d9c6d">
+<script src="./mobile.js?v=959d3e1b"></script>
+<title>镜牢指挥条</title>
+<style>/* R87 加载画面：脚本全部跑完前不显示旧的空界面 */
+html:not(.mdReady) #app{visibility:hidden}
+#mdBoot{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px),radial-gradient(ellipse 65% 55% at 50% 42%,rgba(217,177,92,.16),transparent 70%),radial-gradient(ellipse 70% 60% at 20% 85%,rgba(112,54,40,.22),transparent 72%),#0c1016;background-size:22px 22px,100% 100%,100% 100%,100% 100%;color:#f4e3b8;font:15px/1.4 system-ui,"Microsoft YaHei",sans-serif;transition:opacity .28s}
+#mdBoot .bootRing{width:92px;height:92px;border-radius:22px;padding:6px;background:linear-gradient(145deg,rgba(235,209,134,.32),rgba(235,209,134,.05));border:1px solid rgba(235,209,134,.45);box-shadow:0 0 34px rgba(217,177,92,.22),0 10px 26px rgba(0,0,0,.55);display:grid;place-items:center}
+#mdBoot .bootRing img{width:76px;height:76px;border-radius:16px;display:block}
+#mdBoot .bootTitle{font-size:22px;font-weight:700;letter-spacing:2px;color:#f4e3b8;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+#mdBoot .bootSub{font-size:12px;color:#9aa8b8;letter-spacing:1px;margin-top:-8px}
+#mdBoot .bootBar{width:184px;height:4px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;position:relative;margin-top:2px}
+#mdBoot .bootBar i{position:absolute;inset:0;width:46%;border-radius:99px;background:linear-gradient(90deg,transparent,#ebd186,#fff3cc,#ebd186,transparent);animation:mdBootSlide 1.35s ease-in-out infinite}
+#mdBoot small{opacity:.72;font-size:11.5px;color:#93a2b4}
+html.mdReady #mdBoot{opacity:0;pointer-events:none}
+@keyframes mdBootSlide{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+@media(prefers-reduced-motion:reduce){#mdBoot .bootBar i{animation:none;left:26%}}
+</style>
+<script>setTimeout(function(){document.documentElement.classList.add('mdReady')},15000)</script>
+<script>window.MD_LAZY_HASH={"held-scan.js":"efa6c18b","floor-sigs.js":"7bdd1f47","floor-follow.js":"3ae0cdd2","trial-calc.js":"88bb471c","run-card.js":"29f66baf","i18n-en-kb.js":"3f911e7d","i18n-en-pack.js":"2964acf9"};</script>
+</head>
+<body>
+<div id="mdBoot" role="status" aria-live="polite"><div class="bootRing"><img src="./overlay-icon-192.png" alt="镜牢指挥条" width="76" height="76"></div><div class="bootTitle">镜牢指挥条</div><div class="bootSub">边狱公司 · 15 层镜牢攻略</div><div class="bootBar"><i></i></div><small>正在准备路线与饰品资料…</small></div>
+<div id="app">
+  <header class="toolbar">
+    <span class="mark" aria-label="镜牢指挥条"><img src="./overlay-icon-mark.png" alt="镜牢指挥条" width="22" height="22"></span>
+    <select id="team" title="选择队伍" aria-label="选择队伍"><option value="burnVideo">拇指×黎明·烧震</option><option value="wedgeVideo">楔子×黎明·呼震</option><option value="pinkyVideo">小指良·伪单通</option></select>
+    <button type="button" id="prev" title="上一层" aria-label="上一层">‹</button>
+    <select id="floor" aria-label="选择楼层" title="跳转楼层"></select>
+    <button type="button" id="next" title="下一层" aria-label="下一层">›</button>
+    <button type="button" id="settings" aria-label="显示更多功能" title="更多">⋯</button>
+  </header>
+  <div id="summary" class="summary">
+    <img id="heroImg" src="./overlay-icon-192.png" alt="当前目标的图片" width="43" height="43">
+    <div class="summaryText"><span id="smallLabel" class="eyebrow">准备</span><b id="command">选择队伍，开始攻略</b><small id="subline">只显示目前要做的事</small></div>
+    <button type="button" id="expand" aria-label="展开详细攻略" title="展开或收起">▾</button>
+  </div>
+  <nav id="phases" class="phases" aria-label="快速切换操作阶段">
+    <button type="button" data-stage="packs" class="active">卡包</button>
+    <button type="button" data-stage="map">地图</button>
+    <button type="button" data-stage="gifts">饰品</button>
+    <button type="button" data-stage="shop">商店</button>
+    <button type="button" data-stage="trial">制约</button>
+    <button type="button" data-stage="track">本局</button>
+  </nav>
+  <section id="sheet" class="sheet" hidden>
+    <div class="sheetHead"><strong id="sheetTitle">当前操作</strong><button type="button" id="closeSheet" title="收起">收起 ⌃</button></div>
+    <div id="sheetBody"></div>
+  </section>
+  <section id="extras" class="extras" hidden>
+    <div class="extrasButtons">
+    <button type="button" id="openRank">★ 饰品优先表</button>
+    <button type="button" id="openSmartShop">🛒 更多饰品推荐</button>
+    <button type="button" id="openR9Guides">📖 实战攻略补充</button>
+    <button type="button" id="openLibrary">▦ 饰品资料查询（高级）</button>
+    <button type="button" id="openRecipes">⚗ 固定合成</button>
+    <button type="button" id="openBoss">☠ BOSS 攻略</button>
+    <button type="button" id="openCredits" class="creditsEntry">✦ 署名 / 来源 / 反馈</button>
+    </div>
+    <label class="settingsRow">窗口内背景浓度 <input id="opacity" type="range" min="65" max="100" value="94"></label>
+    <div class="caption">窗口置顶、真正的整体透明度和鼠标穿透：使用窗口最顶部的原生控制条。此滑块只控制网页背景。</div>
+  </section>
+  <section id="reference" class="reference" hidden>
+    <div class="sheetHead"><button type="button" id="backRef">← 返回</button><b id="refTitle">饰品图鉴</b><button type="button" id="closeRef">×</button></div>
+    <div id="refBody"></div>
+  </section>
+  <div class="foot">卡包 → 地图 → 饰品 → 商店速看 → 制约 · 非实时游戏读取<br><button id="openCreditsFooter" type="button" title="查看攻略来源、作者署名和反馈方式">攻略来源：锈町Rusty · 工具：MouranKK　·　查看署名 ›</button></div>
+</div>
+<script src="./overlay-store.js?v=21edf193"></script>
+<script src="./video-guides.js?v=e777b142"></script>
+<script src="./gift-audit.js?v=cfa44854"></script>
+<script src="./overlay-knowledge.js?v=55269b05"></script>
+<script src="./overlay-bosses.js?v=229a5dff"></script>
+<script src="./burn-lineups.js?v=6c96fd9b"></script>
+<script src="./burn-routes.js?v=11855cc3"></script>
+<script src="./image-catalog.js?v=d23d77d2"></script>
+<script src="./external-gifts.js?v=5023751f"></script>
+<script src="./smart-shop.js?v=ab5939a6"></script>
+<script src="./pack-factchecks.js?v=b3d669e7"></script>
+<script src="./md-r6.js?v=4e01a24c"></script>
+<script src="./md-r7.js?v=b094f35c"></script>
+<script src="./md-r8.js?v=1fb2444c"></script>
+<script src="./md-r9-guides.js?v=792435a8"></script>
+<script src="./kb-gifts.js?v=f0e2a54c"></script>
+<script src="./gift-short.js?v=72269831"></script>
+<script src="./wiki-images.js?v=2d6e2af5"></script>
+<script src="./team-picks.js?v=4e00e5c0"></script>
+<script src="./team-lineups.js?v=6ddf4900"></script>
+<script src="./shop-guide.js?v=043b105c"></script>
+<script src="./pack-copy.js?v=1713411a"></script>
+<script src="./md-events.js?v=cd9d935d"></script>
+<script src="./pack-events.js?v=aa0e68ae"></script>
+<script src="./event-search.js?v=029b22f2"></script>
+<script src="./support-ids.js?v=20bd572e"></script>
+<script src="./solo-teams.js?v=8b48869b"></script>
+<script src="./identity-images.js?v=0cdcd3f6"></script>
+<script src="./name-migrations.js?v=11e26cd6"></script>
+<script src="./adversities.js?v=7a2e6510"></script>
+<script src="./ego-pics.js?v=bcdc0500"></script>
+<script src="./ego-images.js?v=6f6bc45f"></script>
+<script src="./pack-floors.js?v=22eae435"></script>
+<script src="./gift-positions.js?v=4e7af2f6"></script>
+<script src="./backup-passives.js?v=4f3a2081"></script>
+<script src="./support-passives.js?v=f5e5e55e"></script>
+<script src="./search-data.js?v=19ae390c"></script>
+<script src="./author-gifts.js?v=04c4ed95"></script>
+<script src="./team-scenes.js?v=481ac726"></script>
+<script src="./team-themes.js?v=c43a3066"></script>
+<script src="./lazy-data.js?v=bfc8019f"></script>
+<script src="./identity-atlas-keys.js?v=04cd9e75"></script>
+<script src="./identity-atlas.js?v=a1f328f3"></script>
+<script src="./search-catalog.js?v=6dedaa8f"></script>
+<script src="./lineup-match.js?v=ce480528"></script>
+<script src="./md-events-en.js?v=4d6ed174"></script>
+<script src="./screen-scan.js?v=e30715bb"></script>
+<link rel="stylesheet" href="./guide-video.css?v=6661207b">
+<script src="./guide-video.js?v=cbf7bc83"></script>
+<script src="./overlay.js?v=52b9fb25"></script>
+<script src="./i18n-data.js?v=03859a00"></script>
+<script src="./i18n-en.js?v=bc025cae"></script>
+<script src="./custom-guide-data.js?v=6b5fb9dd"></script>
+<script src="./custom-guide-wiki.js?v=3ef62327"></script>
+<script src="./boss-view.js?v=b0d9632a"></script>
+<script src="./skill-names.js?v=d52cd546"></script>
+<script src="./skill-picks.js?v=68956dea"></script>
+<script src="./custom-guide.js?v=f7c76919"></script>
+<script>/* R89：首页队伍卡片 overlay.html?team=<队伍> 直接打开这支队伍，打开后把 ?team 从网址去掉（刷新不再覆盖玩家自己的选择） */
+(function(){var m=location.search.match(/[?&]team=([A-Za-z]+)/),s=document.getElementById('team');if(!m||!s)return;if(s.querySelector('option[value="'+m[1]+'"]')){s.value=m[1];s.dispatchEvent(new Event('change',{bubbles:true}))}else if(window.MD_OPEN_TEAM)MD_OPEN_TEAM(m[1]);try{history.replaceState(null,'',location.pathname+location.search.replace(/[?&]team=[A-Za-z]+/,'').replace(/^&/,'?')+location.hash)}catch(e){}})();
+setTimeout(function(){document.documentElement.classList.add('mdReady');setTimeout(function(){var b=document.getElementById('mdBoot');if(b)b.remove()},400)},0)</script>
+</body>
+</html>
