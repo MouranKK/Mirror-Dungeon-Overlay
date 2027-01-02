@@ -1,21 +1,22 @@
-MIT License
+镜牢指挥条 使用许可
 
-Copyright (c) 2026 Mirror Dungeon Overlay community contributors
+版权所有 (c) 2026-2027 MouranKK，保留所有权利。
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+可以：
+- 免费下载、安装和使用。
+- 把官方下载地址或网站分享给别人。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+未经 MouranKK 书面同意，不可以：
+- 把程序、代码、界面或整理的内容修改后再发布，或放进别的工具、网站。
+- 用于商业用途，包括售卖、收费下载、放进付费内容。
+- 去掉署名，或声称是自己做的。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+不属于本许可的部分：
+- 游戏图片、名称和文字归 Project Moon 所有。
+- 中文名称和文本来自零协会汉化（LocalizeLimbusCompany），按它自己的 CC BY-NC-SA 4.0 许可使用。
+- 攻略内容整理自 B站UP主 锈町Rusty、光翼展开怪 的视频，原内容归作者所有。
+- Electron 等第三方组件按各自的许可使用，许可文件在安装包里。
+
+以前按 MIT 许可公开过的 1.14 及更早的源码，仍按当时的许可；本许可适用于之后的版本。
+
+程序按现状提供，不保证完全正确，使用中的风险由使用者自己承担。

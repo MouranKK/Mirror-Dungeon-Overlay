@@ -1,9 +1,0 @@
-// ===== R32：通用问号事件搜索（很多卡包的问号是从通用事件池随机出的）=====
-const R32_EV=window.MD_EVENTS||[];
-function r32Box(hasOwn){return `<div class="r32ev"><b>${hasOwn?'遇到其他问号事件？':'这个包的问号是从通用事件里随机出的'}</b><input type="search" class="r32q" placeholder="输入游戏里选项的几个字，例如：环形垫圈" aria-label="搜索问号事件"><div class="r32res"></div></div>`}
-function r32Find(q){q=String(q||'').replace(/\s/g,'');if(q.length<2)return [];return R32_EV.filter(e=>e.o.some(([m,d])=>(m+d).replace(/\s/g,'').includes(q))).slice(0,6)}
-function r32Res(q){const r=r32Find(q);if(String(q||'').trim().length<2)return '';if(!r.length)return '<p class="minor">没找到，换几个字试试。</p>';
- return r.map(e=>`<div class="r32one">${e.o.map(([m,d])=>`<p><span class="r32m">「${escapeHTML(m)}」</span>${d?' → '+escapeHTML(d):' → 没有特别效果'}</p>`).join('')}</div>`).join('')+(r.length===6?'<p class="minor">只显示前 6 个，多输入几个字缩小范围。</p>':'')}
-document.addEventListener('input',e=>{const i=e.target.closest?.('.r32q');if(!i)return;state.r32Q=i.value;i.parentElement.querySelector('.r32res').innerHTML=r32Res(i.value)});
-function r32Paint(){if(!state.floor)return;const pg=document.querySelectorAll('.r14page')[1];if(!pg||pg.querySelector('.r32ev'))return;pg.insertAdjacentHTML('beforeend',r32Box(!!pg.querySelector('.r28ev')));const i=pg.querySelector('.r32q');if(state.r32Q){i.value=state.r32Q;pg.querySelector('.r32res').innerHTML=r32Res(state.r32Q)}}
-const r32Update=update;update=()=>{r32Update();r32Paint()};

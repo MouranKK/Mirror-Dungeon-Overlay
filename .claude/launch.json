@@ -1,1 +1,0 @@
-{"version":"0.0.1","configurations":[{"name":"web","runtimeExecutable":"node","runtimeArgs":["tools/serve-web.cjs"],"port":8765},{"name":"web2","runtimeExecutable":"node","runtimeArgs":["tools/serve-web.cjs","src/web","8766"],"port":8766}]}
